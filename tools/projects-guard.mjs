@@ -80,7 +80,6 @@ function readSection(file) {
   const raw = readText(file);
   const bom = raw.startsWith(BOM);
   const body = bom ? raw.slice(1) : raw;
-  const eol = body.includes('\r\n') ? '\r\n' : '\n';
   const start = body.indexOf(START);
   if (start === -1) die('no "' + START + '" section in ' + relative(ROOT, file));
   if (body.indexOf(START, start + 1) !== -1) die('more than one "' + START + '" section in ' + relative(ROOT, file));
@@ -89,6 +88,10 @@ function readSection(file) {
   const end = closeAt + END.length;
   const section = body.slice(start, end);
   if (section.slice(START.length).includes('<section')) die('nested <section> inside #projects — extend this guard before trusting it');
+  /* Healing must reproduce the SECTION's own line endings: tools/apply-templates.mjs
+     normalises whole pages to LF, so stray CRLFs elsewhere in the file must not flip
+     the restored section to CRLF (that broke byte-identical healing in the tests). */
+  const eol = section.includes('\r\n') ? '\r\n' : '\n';
   return { bom, body, eol, start, end, section };
 }
 

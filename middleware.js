@@ -41,4 +41,26 @@ export default function middleware(request) {
       }
     }
   }
+
+  // Canonicalise duplicate URLs on the apex/www site: these paths serve a
+  // <link rel="canonical"> pointing at a different URL (the site audit flags
+  // them as "canonical to a different URL"). No internal link targets them,
+  // so 301 straight to the canonical version and consolidate the signals.
+  if (/(^|\.)akashnagapure\.in$/.test(hostname)) {
+    // /index.html -> /
+    if (url.pathname === '/index.html') {
+      url.pathname = '/';
+      return Response.redirect(url.toString(), 301);
+    }
+    // /Sub_Pages/<page>.html -> https://<page-subdomain>/ (the canonical target)
+    for (const [domain, targetPath] of Object.entries(subdomainRoutes)) {
+      if (url.pathname === targetPath) {
+        const canonical = new URL(url.href);
+        canonical.protocol = 'https:';
+        canonical.hostname = domain;
+        canonical.pathname = '/';
+        return Response.redirect(canonical.toString(), 301);
+      }
+    }
+  }
 }
