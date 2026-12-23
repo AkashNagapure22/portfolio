@@ -209,7 +209,7 @@
           running = !document.hidden;
           if (running) requestAnimationFrame(tick);
         });
-        (function tick() {
+        function tick() {
           if (!running) return;
           var t = clock ? clock.getElapsedTime() : (Date.now() / 1000);
           pointer.x += (target.x - pointer.x) * 0.06;
@@ -249,7 +249,8 @@
           camera.lookAt(scene.position);
           renderer.render(scene, camera);
           requestAnimationFrame(tick);
-        })();
+        }
+        requestAnimationFrame(tick);
       }
       var rt;
       window.addEventListener('resize', function () {

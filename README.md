@@ -8,7 +8,7 @@ A performance-focused, dark-theme static portfolio website for **Akash Nagapure*
 
 Built as a static HTML/CSS/JavaScript site with a Vite-powered build pipeline, deployed on Vercel with edge-cached routing, subdomain-based section routing, and serverless API endpoints backed by Neon PostgreSQL.
 
-The portfolio is **under active construction** and showcases:
+The portfolio presents a professional profile, enterprise endpoint engineering work, and a technical reference library:
 
 - **Certifications** – Microsoft Azure & role-based badges with interactive confetti celebrations
 - **Work Experience** – A detailed timeline across Medline Industries and Hexaware Technologies
@@ -27,6 +27,7 @@ The portfolio is **under active construction** and showcases:
 |---|---|
 | Build | Vite 6 |
 | Runtime | Vanilla HTML, CSS (Tailwind), JavaScript (ES2022) |
+| Visual system | Shared responsive editorial theme (`public/assets/css/ai-portfolio.css`) |
 | 3D | Three.js r128 (interactive particle field) |
 | Animations | canvas-confetti, CSS keyframes |
 | Icons | Lucide, Material Symbols |

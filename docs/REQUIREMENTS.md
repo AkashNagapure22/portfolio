@@ -4,7 +4,7 @@
 
 ### FR-1: Portfolio Landing Page
 - **FR-1.1** Display a hero section with name, title, and typewriter animation
-- **FR-1.2** Show a "AVAILABLE FOR WORK" status indicator
+- **FR-1.2** Identify the portfolio owner's professional focus and location
 - **FR-1.3** Provide navigation to all sections (desktop + mobile drawer)
 - **FR-1.4** Display a video introduction in a circular profile card
 - **FR-1.5** Render a 3D interactive particle background (Three.js)

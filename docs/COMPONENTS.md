@@ -6,11 +6,11 @@
 - Desktop nav: logo + role badge + nav links + Changelog link
 - Mobile drawer: hamburger menu toggles overlay with same links
 - Sticky behavior: hides on scroll down (transforms up by 100%)
-- Status ticker: "under construction" animated banner
+- Status ticker: concise engineering and technical-guide notice
 - Interaction: `smoothNav(event, id)` for anchor scrolling
 
 ### Hero Section
-- Availability badge: pulsing emerald dot with "AVAILABLE FOR WORK"
+- Profile badge: enterprise endpoint architecture focus and Pune location
 - Name: large H1 with text-glow animation
 - Typewriter: rotating role titles
 - Profile card: circular video element (Avideo.mp4) with scale hover effect

@@ -22,7 +22,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
 
   <meta property="og:type" content="website" />
@@ -508,6 +508,7 @@
     }
   </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/assets/css/ai-portfolio.css">
 </head>
 
 <body class="selection:bg-sky-500/25 selection:text-sky-300 flex flex-col justify-between min-h-[100dvh] w-full">
@@ -558,31 +559,43 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 <header id="main-header" class="site-header">
   <div class="w-full overflow-hidden bg-slate-950/60 backdrop-blur-md py-2 px-4 text-xs font-mono border-b border-sky-500/10">
     <div class="animate-ticker">
       <div class="flex items-center gap-6 whitespace-nowrap shrink-0 pr-6 text-slate-400">
         <span class="inline-flex items-center gap-1.5 text-amber-400 font-semibold">
           <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
-          STATUS: 🚧
+          FIELD NOTES
         </span>
         <span class="bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent font-bold">
-          The website is still under construction and a work in progress, but the foundation is taking shape.
+          Engineering secure, scalable endpoint experiences across the modern workplace.
         </span>
         <a href="https://blogs.akashnagapure.in" class="text-sky-400 hover:text-white underline underline-offset-4 transition-colors">
-          Click here to view the latest blog →
+          Read the latest technical guides →
         </a>
       </div>
       <div class="flex items-center gap-6 whitespace-nowrap shrink-0 pr-6 text-slate-400">
         <span class="inline-flex items-center gap-1.5 text-amber-400 font-semibold">
           <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
-          STATUS: 🚧
+          FIELD NOTES
         </span>
         <span class="bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent font-bold">
-          The website is still under construction and a work in progress, but the foundation is taking shape.
+          Engineering secure, scalable endpoint experiences across the modern workplace.
         </span>
         <a href="https://blogs.akashnagapure.in" class="text-sky-400 hover:text-white underline underline-offset-4 transition-colors">
-          Click here to view the latest blog →
+          Read the latest technical guides →
         </a>
       </div>
     </div>
@@ -610,6 +623,7 @@
       <a href="#experience" class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide hover:text-purple-400 transition-colors" onclick="smoothNav(event, 'experience')">Work experience</a>
       <a href="#education" class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide hover:text-amber-400 transition-colors" onclick="smoothNav(event, 'education')">Education & Core Values</a>
       <a href="#projects" class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide hover:text-teal-400 transition-colors" onclick="smoothNav(event, 'projects')">Projects</a>
+      <a href="#field-notes" class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide hover:text-teal-400 transition-colors" onclick="smoothNav(event, 'field-notes')">Field notes</a>
       <a href="#hobbies" class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide hover:text-pink-400 transition-colors" onclick="smoothNav(event, 'hobbies')">Hobby</a>
       <a href="#contact" class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide hover:text-sky-300 transition-colors" onclick="smoothNav(event, 'contact')">Contact me</a>
       <a href="/changelog.html" class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide hover:text-sky-400 transition-colors flex items-center gap-1"><i data-lucide="history" class="w-3.5 h-3.5"></i>Changelog</a>
@@ -629,6 +643,7 @@
     <a href="#experience" class="block w-full text-base font-medium text-purple-400 hover:text-white" onclick="smoothNav(event, 'experience')">Work experience</a>
     <a href="#education" class="block w-full text-base font-medium text-amber-400 hover:text-white" onclick="smoothNav(event, 'education')">Education & Core Values</a>
     <a href="#projects" class="block w-full text-base font-medium text-teal-400 hover:text-white" onclick="smoothNav(event, 'projects')">Projects</a>
+    <a href="#field-notes" class="block w-full text-base font-medium text-teal-300 hover:text-white" onclick="smoothNav(event, 'field-notes')">Field notes</a>
     <a href="#hobbies" class="block w-full text-base font-medium text-pink-400 hover:text-white" onclick="smoothNav(event, 'hobbies')">Hobby</a>
     <a href="#contact" class="block w-full text-base font-medium text-sky-300 hover:text-white" onclick="smoothNav(event, 'contact')">Contact me</a>
     <a href="/changelog.html" class="block w-full text-base font-medium text-sky-400 hover:text-white flex items-center gap-2"><i data-lucide="history" class="w-4 h-4"></i>Changelog</a>
@@ -642,12 +657,9 @@
       
       <div class="lg:col-span-7 flex flex-col items-start space-y-6 text-left">
         <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-slate-900/40 border border-emerald-500/30">
-          <span class="flex h-2 w-2 relative">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          </span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
           <span class="font-mono text-xs font-bold text-emerald-400 tracking-wider">
-            Available for work
+            ENTERPRISE ENDPOINT ARCHITECTURE · PUNE, INDIA
           </span>
         </div>
 
@@ -1543,6 +1555,52 @@
   </div>
   </section>
 
+  <section id="field-notes" class="section-seamless py-16 sm:py-24 px-4 sm:px-8 lg:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-10">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs text-teal-300 uppercase tracking-[0.18em] mb-3">Practitioner notes · Updated regularly</p>
+          <h2 class="font-sans text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+            Field notes for the <span class="text-teal-300">modern workplace</span>
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+            Practical guidance on Microsoft Intune, Configuration Manager, endpoint security, and PowerShell automation—grounded in enterprise operations.
+          </p>
+        </div>
+        <a href="https://blogs.akashnagapure.in" class="btn-primary-shared inline-flex items-center justify-center gap-2 border border-teal-400/30 bg-teal-950/30 px-5 py-3 text-sm font-semibold text-teal-200 transition-colors hover:bg-teal-900/40">
+          Browse all technical guides <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <a class="field-note-card" href="https://blogs.akashnagapure.in/Blogs/intune-compliance-policies.html">
+          <div>
+            <span class="field-note-topic">Microsoft Intune · Security</span>
+            <h3 class="mt-4">Designing reliable Intune compliance policies</h3>
+            <p class="mt-3">Build clear compliance signals with grace periods, scoped exclusions, and practical remediation paths.</p>
+          </div>
+          <span class="field-note-link">Read the field guide <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="field-note-card" href="https://blogs.akashnagapure.in/Blogs/sccm-intune-migration-guardrails.html">
+          <div>
+            <span class="field-note-topic">Configuration Manager · Migration</span>
+            <h3 class="mt-4">Moving workloads from SCCM to Intune</h3>
+            <p class="mt-3">Plan workload transitions with ownership boundaries, deployment rings, and rollback options in view.</p>
+          </div>
+          <span class="field-note-link">Read the migration guide <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="field-note-card" href="https://blogs.akashnagapure.in/Blogs/powershell-device-inventory.html">
+          <div>
+            <span class="field-note-topic">PowerShell · Automation</span>
+            <h3 class="mt-4">Creating a useful endpoint inventory</h3>
+            <p class="mt-3">Combine stable device signals with collection timestamps to make fleet data easier to trust and act on.</p>
+          </div>
+          <span class="field-note-link">Read the automation guide <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section id="hobbies" class="section-seamless py-16 sm:py-24 px-4 sm:px-8 lg:px-12">
     <div class="max-w-7xl mx-auto">
       
@@ -2078,7 +2136,7 @@
                 <ul class="space-y-3">
                     <li><a href="https://www.akashnagapure.in/#about" class="text-slate-400 hover:text-sky-400 text-sm transition-colors">About</a></li>
                     <li><a href="https://www.akashnagapure.in/#projects" class="text-slate-400 hover:text-sky-400 text-sm transition-colors">Projects</a></li>
-                    <li><a href="https://www.akashnagapure.in/#skills" class="text-slate-400 hover:text-sky-400 text-sm transition-colors">Skills</a></li>
+                    <li><a href="https://skills.akashnagapure.in/" class="text-slate-400 hover:text-sky-400 text-sm transition-colors">Skills</a></li>
                     <li><a href="https://www.akashnagapure.in/#experience" class="text-slate-400 hover:text-sky-400 text-sm transition-colors">Experience</a></li>
                 </ul>
             </div>
@@ -2152,6 +2210,12 @@
         <button id="accept-cookies-btn" type="button" class="btn btn-accept">Accept all cookies</button>
     </div>
 </div>
+
+
+
+
+
+
 
 
 

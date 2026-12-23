@@ -92,17 +92,18 @@
 - **Description**: A circular button that fades in after scrolling 350px
   down the page and smoothly scrolls to the top when clicked.
 
-### 14. Status Ticker
+### 14. Field Notes and Status Ticker
 - **Technology**: CSS animation (`@keyframes` marquee)
-- **Description**: A horizontal ticker at the top of the page showing
-  "STATUS: 🚧 The website is still under construction..."
-  that pauses on hover.
+- **Description**: A horizontal ticker points visitors to technical guides. A
+  homepage field-notes section highlights focused guides for Intune compliance,
+  SCCM-to-Intune migration, and PowerShell inventory automation.
 
-### 15. Dark Theme with Glassmorphism
-- **Technology**: Tailwind CSS utility classes
-- **Description**: A deep-night themed UI (background #020617) with
-  translucent glass-panel cards, neon glow effects, and
-  gradient text highlights.
+### 15. Editorial Dark Theme
+- **Technology**: Tailwind CSS utilities and the shared
+  `public/assets/css/ai-portfolio.css` stylesheet
+- **Description**: A graphite editorial interface with Manrope, DM Sans, and IBM
+  Plex Mono typography, restrained chartreuse/mint accents, subtle grid texture,
+  and reduced decorative 3D opacity.
 
 ### 16. Responsive Design
 - **Technology**: Tailwind CSS responsive prefixes (sm:, md:, lg:)

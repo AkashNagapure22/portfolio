@@ -76,7 +76,7 @@ akashnagapure.in/
 - Mobile hamburger button → overlay drawer
 
 ### 2. Hero (`#home`)
-- "AVAILABLE FOR WORK" live status badge
+- Professional focus badge for enterprise endpoint architecture
 - H1: "Akash Nagapure" with glow animation
 - Typewriter subtitle (rotating: "Microsoft Intune & VMware Architect", etc.)
 - Intro paragraph

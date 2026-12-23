@@ -1,5 +1,9 @@
 # Design System
 
+The live portfolio uses a shared editorial interface system ("Signal Atelier") with a deep graphite canvas, restrained chartreuse and mint accents, quiet grid texture, and legible Manrope / DM Sans / IBM Plex Mono typography. The visual language is intentionally calmer than the earlier neon glass treatment so project evidence and technical writing stay prominent. The responsive stylesheet is `public/assets/css/ai-portfolio.css`; `tools/apply-templates.mjs` installs it consistently across the static page set.
+
+The older Cyber-Nexus token reference below documents the original utility palette and remains useful when interpreting legacy Tailwind classes. It is not the current visual direction.
+
 The design system has two layers:
 
 1. **Token reference — "Cyber-Nexus"** (Material You / Material Design 3 semantics):
@@ -12,7 +16,7 @@ The design system has two layers:
 
 ---
 
-## Token Reference — Cyber-Nexus
+## Legacy Token Reference — Cyber-Nexus
 
 ```yaml
 name: Cyber-Nexus
@@ -89,80 +93,47 @@ spacing:
 | `body-md` | Inter | 16px | 400 | 1.5 | — |
 | `label-sm` | Geist | 12px | 500 | 1 | 0.1em |
 
-### Brand & Style
+### Current Brand & Style
 
-The system evokes a premium, high-octane digital environment inspired by gaming
-culture and cyberpunk aesthetics. It prioritises immersion, depth and technical
-sophistication to appeal to enthusiasts who value a "pro-grade" interface.
-
-The visual style merges **Glassmorphism** with **Neo-Futurism**. The interface
-relies on deep, layered blacks to provide a canvas for vibrant, high-energy neon
-light sources. Elements appear as though they are projected onto semi-transparent
-physical surfaces, using back-glows and refractive properties to create a sense of
-three-dimensional space inside a digital screen.
+The interface presents an engineer's field journal: measured, precise, and quietly technical. A faint grid and low-opacity 3D field add depth without competing with content. Cards use soft graphite surfaces and fine borders rather than bright glass panels; accent color marks actions, labels, and useful signals.
 
 ### Colors
 
-A "Void-and-Vapor" palette: absolute blacks and deep navy ensure infinite contrast
-and visual comfort during long sessions.
-
-- **Primary (Cyan):** critical actions, active states, primary data highlights — "Energy".
-- **Secondary (Purple):** premium features, levelling indicators, rarity tiers — "Power".
-- **Tertiary (Neon Blue):** supportive accents, progress bars, hover transitions — "Flow".
-- **Functional gradients:** always move Secondary → Primary to simulate the
-  chromatic shift of high-tech displays.
+The production palette pairs near-black graphite with warm off-white text, restrained chartreuse for primary actions, and mint for technical emphasis. Purple-to-cyan gradients are retained only where they are part of existing content or interactions.
 
 ### Typography
 
-- **Headlines:** **Space Grotesk** — geometric and futuristic; tight-tracked and
-  occasionally uppercase to mimic a digital HUD.
-- **Body:** **Inter** — maximum legibility against dark backgrounds.
-- **Data/technical:** **Geist** — labels, monospaced data and micro-copy.
-- **Visual treatment:** headlines may use a very subtle "glitch" text-shadow
-  (1px cyan/magenta offset) at higher hierarchy levels.
+- **Headlines:** **Manrope** — sturdy, geometric, tightly tracked.
+- **Body:** **DM Sans** — readable at long-form and interface sizes.
+- **Data/technical:** **IBM Plex Mono** — metadata, technical labels, and micro-copy.
+- **Visual treatment:** crisp text without glow or glitch effects.
 
 ### Layout & Spacing (spec)
 
-A **12-column fluid grid** on desktop and a **4-column grid** on mobile, with "zone"
-density: content-heavy areas (libraries) use a tight 16px gutter, while immersive
-storytelling areas use wide 64px gaps. Components align to an 8px baseline grid.
+A fluid responsive grid prioritizes readable line lengths, a generous desktop hero, and compact content cards. On smaller screens the layout collapses to a single column, reduces decorative motion, and keeps interactive controls touch-friendly.
 
 ### Elevation & Depth
 
-Depth comes from **light emission and opacity**, not traditional shadows.
-
-- **Level 0 (Base):** deep navy (#12121a).
-- **Level 1 (Glass):** semi-transparent (15%) navy with 20px backdrop-blur.
-- **Level 2 (Active):** as Level 1 plus a 1px inner stroke using a Primary →
-  Secondary gradient.
-- **Glows:** higher elevation elements emit a soft 20%-opacity outer glow in their
-  accent colour, simulating light leaking from a screen.
+Depth comes from layered graphite surfaces, restrained borders, and soft shadows. The page-wide grid and background canvas remain decorative and low-contrast.
 
 ### Shapes
 
-"Hard-Tech" shape language: corners are softened slightly (4–12px) but never fully
-rounded or organic. Standard containers use a 4px radius, large cards 8px.
-Occasional 45° chamfered corners on buttons or decorative labels reinforce the
-industrial aesthetic.
+Cards use a consistent 18px radius; buttons and status pills use rounded geometry for clear touch targets.
 
-### Components (spec)
+### Components
 
-- **Glass cards:** `backdrop-filter: blur(20px)`, 1px top-down gradient border,
-  hover state that triggers a glowing cyan outer shadow.
-- **Glow buttons:** solid cyan with black text; on hover a vibrant cyan bloom.
-  Secondary buttons are "ghost" style with a 1px purple border.
-- **Animated progress bars:** dual-gradient fill (cyan → blue) with a scrolling
-  scan-line texture.
-- **Inputs:** dark, recessed backgrounds with a bottom-only border that glows and
-  expands on focus.
-- **Status chips:** neon-dot indicator beside uppercase Geist type; "live" states
-  pulse subtly.
-- **HUD sliders:** high-contrast tracks with a square thumb.
+- **Cards:** graphite surfaces, restrained borders, and soft elevation shadows.
+- **Primary actions:** chartreuse fill with dark text; secondary actions use a
+  subtle outline and neutral surface.
+- **Inputs:** recessed dark surfaces with a clear focus border and visible
+  keyboard focus.
+- **Status labels:** compact IBM Plex Mono text with a steady, non-pulsing marker.
+- **Motion:** brief hover transitions; decorative motion respects reduced-motion
+  preferences.
 
 ## Reference
 
 ![Design reference — shipped landing page](images/design-reference.png)
 
-The screenshot above is the visual reference for the token set in this file
-(`docs/images/design-reference.png`). It replaces the two identical copies that
-used to live in the removed `pages/` and `images/` folders.
+The screenshot above documents the earlier token set and is kept as a historical
+reference; the current live theme is described above.

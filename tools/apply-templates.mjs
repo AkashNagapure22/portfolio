@@ -17,6 +17,7 @@ const BG_JS_TAG = '<script src="/assets/js/3d-background.js" defer></script>';
 const COMMON_JS_TAG = '<script src="/assets/js/footer-common.js" defer></script>';
 const LOADER_TAG = '<script src="/assets/js/template-loader.js" defer></script>';
 const FX_CSS_TAG = '<link rel="stylesheet" href="/assets/css/site-effects.css">';
+const PORTFOLIO_CSS_TAG = '<link rel="stylesheet" href="/assets/css/ai-portfolio.css">';
 const FX_JS_TAG = '<script src="/assets/js/site-effects.js" defer></script>';
 
 /* Find a block <tag ...>...</tag>, optionally requiring id="...". Returns {start,end} or null. */
@@ -236,6 +237,18 @@ function patchTwo(file) {
       html = html.replace(new RegExp(esc, 'g'), (mm) => (first ? (first = false, mm) : ''));
     }
   }
+  function ensureHeadOnce(tag) {
+    const esc = tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const count = (html.match(new RegExp(esc, 'g')) || []).length;
+    if (count === 0) {
+      const headEnd = html.search(/<\/head\s*>/i);
+      if (headEnd !== -1) html = html.slice(0, headEnd) + tag + '\n' + html.slice(headEnd);
+      else ensureOnce(tag);
+    } else if (count > 1) {
+      let first = true;
+      html = html.replace(new RegExp(esc, 'g'), (mm) => (first ? (first = false, mm) : ''));
+    }
+  }
   if (!/three(\.min)?\.js/i.test(html)) {
     const bc = html.search(/<\/body\s*>/i);
     html = html.slice(0, bc) + '\n' + THREE_CDN + '\n' + html.slice(bc);
@@ -245,6 +258,7 @@ function patchTwo(file) {
   ensureOnce(LOADER_TAG);
   ensureOnce(FX_CSS_TAG);
   ensureOnce(FX_JS_TAG);
+  ensureHeadOnce(PORTFOLIO_CSS_TAG);
   // 8) Repair pages where </main> came AFTER footer: move stray </main> before footer
   const mainClose = html.search(/<\/main\s*>/i);
   const footerOpen = html.search(/<footer\b/i);
