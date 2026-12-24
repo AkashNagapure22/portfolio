@@ -98,7 +98,11 @@ public/Main_page_data/*
 !public/Main_page_data/Akash_Resume.pdf
 !public/Main_page_data/Logo.avif
 !public/Main_page_data/Logo.gif
+!public/Main_page_data/Logo-64.png
+!public/Main_page_data/Logo-192.png
+!public/Main_page_data/Logo-512.png
 !public/Main_page_data/placeholder.gif
+!public/favicon.svg
 
 !public/robots.txt
 !public/sitemap.xml
