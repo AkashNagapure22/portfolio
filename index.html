@@ -389,10 +389,6 @@
       z-index: 50;
       transition: transform 0.3s ease-in-out;
     }
-    header.site-header.header-hidden {
-      transform: translateY(-100%);
-    }
-
     /* Interactive Light Switch Game Styles */
     #about-me {
         margin: 0 auto;
@@ -1609,87 +1605,103 @@
     </div>
   </section>
 
-  <section id="hobbies" class="section-seamless py-16 sm:py-24 px-4 sm:px-8 lg:px-12">
+  <section id="hobbies" class="section-seamless py-20 sm:py-28 px-4 sm:px-8 lg:px-12">
     <div class="max-w-7xl mx-auto">
-      
-      <div class="max-w-3xl mb-12">
-        <div class="flex items-center gap-2 text-pink-400 font-mono text-xs uppercase tracking-wider mb-2">
-          <i data-lucide="compass" class="w-4 h-4"></i>
-          <span>Extracurricular focus</span>
+      <div class="hobbies-intro">
+        <div class="hobbies-intro__copy">
+          <div class="hobbies-kicker"><span class="hobbies-kicker__dot"></span> OFF THE CLOCK · ON THE CURIOUS</div>
+          <h2 class="hobbies-title">A few of my <span>side quests.</span></h2>
+          <p class="hobbies-lede">I like building things, getting lost in a good story, and learning how the little details fit together. Here are a few worlds I explore beyond the day job.</p>
         </div>
-        <h2 class="font-sans text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Interests & <span class="bg-gradient-to-r from-pink-400 to-rose-400 bg-clip-text text-transparent">Hobbies</span></h2>
+        <div class="hobbies-note">
+          <span class="hobbies-note__index">FIELD LOG <span>06 / 06</span></span>
+          <p>Different interests.<br /><strong>Same curious mind.</strong></p>
+          <a href="#hobby-grid" class="hobbies-jump">Pick a side quest <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        
-        <a href="https://homelab.akashnagapure.in" class="group block space-y-3">
-          <div class="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-950 border border-pink-500/20 group-hover:border-pink-500/50 transition-colors">
-            <img src="/images/Main_Page_Images/hobby_homelab.avif" alt="Homelab" width="458" height="305" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='/Main_page_data/placeholder.gif';" />
-          </div>
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-white text-lg group-hover:text-pink-300 transition-colors">Self-Hosted Homelab</h3>
-            <i data-lucide="arrow-up-right" class="w-4 h-4 text-pink-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
-          </div>
-          <p class="font-mono text-xs text-slate-400">Explore Infrastructure Topology →</p>
-        </a>
-
-        <a href="https://gaming.akashnagapure.in" class="group block space-y-3">
-          <div class="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-950 border border-pink-500/20 group-hover:border-pink-500/50 transition-colors">
-            <img src="/images/Main_Page_Images/hobby_gaming.avif" alt="Gaming" width="387" height="310" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='/Main_page_data/placeholder.gif';" />
-          </div>
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-white text-lg group-hover:text-pink-300 transition-colors">Strategic Gaming</h3>
-            <i data-lucide="arrow-up-right" class="w-4 h-4 text-pink-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
-          </div>
-          <p class="font-mono text-xs text-slate-400">Tactical Playbooks & Stats →</p>
-        </a>
-
-        <a href="https://food.akashnagapure.in" class="group block space-y-3">
-          <div class="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-950 border border-pink-500/20 group-hover:border-pink-500/50 transition-colors">
-            <img src="/images/Main_Page_Images/Food_Poster.avif" alt="Food" width="458" height="305" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='/Main_page_data/placeholder.gif';" />
-          </div>
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-white text-lg group-hover:text-pink-300 transition-colors">Culinary & Foodie</h3>
-            <i data-lucide="arrow-up-right" class="w-4 h-4 text-pink-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
-          </div>
-          <p class="font-mono text-xs text-slate-400">Gastronomy & Recipes →</p>
-        </a>
-
-        <a href="https://reading.akashnagapure.in" class="group block space-y-3">
-          <div class="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-950 border border-pink-500/20 group-hover:border-pink-500/50 transition-colors">
-            <img src="/images/Main_Page_Images/hobby_reading.avif" alt="Reading" width="387" height="310" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='/Main_page_data/placeholder.gif';" />
-          </div>
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-white text-lg group-hover:text-pink-300 transition-colors">Reading</h3>
-            <i data-lucide="arrow-up-right" class="w-4 h-4 text-pink-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
-          </div>
-          <p class="font-mono text-xs text-slate-400">Sci-Fi & Strategy Archive →</p>
-        </a>
-
-        <a href="https://coins.akashnagapure.in" class="group block space-y-3">
-          <div class="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-950 border border-pink-500/20 group-hover:border-pink-500/50 transition-colors">
-            <img src="/images/Main_Page_Images/hobby_coins.avif" alt="Coins" width="387" height="310" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='/Main_page_data/placeholder.gif';" />
-          </div>
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-white text-lg group-hover:text-pink-300 transition-colors">Coin Collection</h3>
-            <i data-lucide="arrow-up-right" class="w-4 h-4 text-pink-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
-          </div>
-          <p class="font-mono text-xs text-slate-400">Numismatic Vault →</p>
-        </a>
-
-        <a href="https://puzzle.akashnagapure.in" class="group block space-y-3">
-          <div class="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-950 border border-pink-500/20 group-hover:border-pink-500/50 transition-colors">
-            <img src="/images/Main_Page_Images/3_3_Cube.avif" alt="Puzzles" width="487" height="305" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='/Main_page_data/placeholder.gif';" />
-          </div>
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-white text-lg group-hover:text-pink-300 transition-colors">Speedcubing & Puzzles</h3>
-            <i data-lucide="arrow-up-right" class="w-4 h-4 text-pink-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
-          </div>
-          <p class="font-mono text-xs text-slate-400">Permutations & Puzzles →</p>
-        </a>
-
+      <div class="hobby-filters" role="group" aria-label="Filter hobbies">
+        <span class="hobby-filters__label">EXPLORE BY MOOD</span>
+        <button type="button" class="hobby-filter is-active" data-hobby-filter="all" aria-pressed="true">All <span>06</span></button>
+        <button type="button" class="hobby-filter" data-hobby-filter="build" aria-pressed="false">Build</button>
+        <button type="button" class="hobby-filter" data-hobby-filter="play" aria-pressed="false">Play</button>
+        <button type="button" class="hobby-filter" data-hobby-filter="explore" aria-pressed="false">Explore</button>
       </div>
-  </div>
+
+      <div id="hobby-grid" class="hobby-grid">
+        <a href="https://homelab.akashnagapure.in" class="hobby-card hobby-card--feature" data-hobby-category="build">
+          <img src="/images/Main_Page_Images/hobby_homelab.avif" alt="A look inside my self-hosted homelab" width="458" height="305" loading="lazy" decoding="async" />
+          <span class="hobby-card__shade"></span>
+          <span class="hobby-card__meta"><span>01 / BUILD</span><span class="hobby-card__icon" aria-hidden="true">↗</span></span>
+          <span class="hobby-card__content">
+            <span class="hobby-card__eyebrow">MY LITTLE CORNER OF THE CLOUD</span>
+            <span class="hobby-card__title">The homelab</span>
+            <span class="hobby-card__description">A hands-on playground for self-hosted services, virtualization, and the joy of making infrastructure work at home.</span>
+            <span class="hobby-card__button">Explore the setup <span aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+
+        <a href="https://gaming.akashnagapure.in" class="hobby-card" data-hobby-category="play">
+          <img src="/images/Main_Page_Images/hobby_gaming.avif" alt="My strategic gaming setup" width="387" height="310" loading="lazy" decoding="async" />
+          <span class="hobby-card__shade"></span>
+          <span class="hobby-card__meta"><span>02 / PLAY</span><span class="hobby-card__icon" aria-hidden="true">↗</span></span>
+          <span class="hobby-card__content">
+            <span class="hobby-card__eyebrow">THINK AHEAD, THEN PRESS START</span>
+            <span class="hobby-card__title">Strategy & games</span>
+            <span class="hobby-card__description">I enjoy games that reward a plan, a little experimentation, and the occasional rethink.</span>
+            <span class="hobby-card__button">Enter the arena <span aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+
+        <a href="https://food.akashnagapure.in" class="hobby-card" data-hobby-category="explore">
+          <img src="/images/Main_Page_Images/Food_Poster.avif" alt="Food and cooking inspiration" width="458" height="305" loading="lazy" decoding="async" />
+          <span class="hobby-card__shade"></span>
+          <span class="hobby-card__meta"><span>03 / EXPLORE</span><span class="hobby-card__icon" aria-hidden="true">↗</span></span>
+          <span class="hobby-card__content">
+            <span class="hobby-card__eyebrow">A GOOD MEAL IS A GOOD STORY</span>
+            <span class="hobby-card__title">Food & flavors</span>
+            <span class="hobby-card__description">Discovering memorable dishes, new flavors, and the stories behind what lands on the plate.</span>
+            <span class="hobby-card__button">Take a look <span aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+
+        <a href="https://reading.akashnagapure.in" class="hobby-card" data-hobby-category="explore">
+          <img src="/images/Main_Page_Images/hobby_reading.avif" alt="Books from my reading list" width="387" height="310" loading="lazy" decoding="async" />
+          <span class="hobby-card__shade"></span>
+          <span class="hobby-card__meta"><span>04 / EXPLORE</span><span class="hobby-card__icon" aria-hidden="true">↗</span></span>
+          <span class="hobby-card__content">
+            <span class="hobby-card__eyebrow">A CHANGE OF PERSPECTIVE</span>
+            <span class="hobby-card__title">Books & ideas</span>
+            <span class="hobby-card__description">A reading list that wanders through science fiction, strategy, and ideas worth sitting with.</span>
+            <span class="hobby-card__button">Browse my shelf <span aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+
+        <a href="https://coins.akashnagapure.in" class="hobby-card" data-hobby-category="explore">
+          <img src="/images/Main_Page_Images/hobby_coins.avif" alt="Coins in my collection" width="387" height="310" loading="lazy" decoding="async" />
+          <span class="hobby-card__shade"></span>
+          <span class="hobby-card__meta"><span>05 / EXPLORE</span><span class="hobby-card__icon" aria-hidden="true">↗</span></span>
+          <span class="hobby-card__content">
+            <span class="hobby-card__eyebrow">SMALL OBJECTS, LONG HISTORIES</span>
+            <span class="hobby-card__title">Coins & history</span>
+            <span class="hobby-card__description">Collecting pieces of history and noticing the symbols, places, and moments stamped into them.</span>
+            <span class="hobby-card__button">Visit the collection <span aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+
+        <a href="https://puzzle.akashnagapure.in" class="hobby-card" data-hobby-category="play">
+          <img src="/images/Main_Page_Images/3_3_Cube.avif" alt="A 3 by 3 speed cube" width="487" height="305" loading="lazy" decoding="async" />
+          <span class="hobby-card__shade"></span>
+          <span class="hobby-card__meta"><span>06 / PLAY</span><span class="hobby-card__icon" aria-hidden="true">↗</span></span>
+          <span class="hobby-card__content">
+            <span class="hobby-card__eyebrow">ONE MORE TURN. ONE BETTER SOLVE.</span>
+            <span class="hobby-card__title">Puzzles & cubes</span>
+            <span class="hobby-card__description">Speedcubing and brain teasers turn patience, patterns, and practice into a satisfying solve.</span>
+            <span class="hobby-card__button">Try a puzzle <span aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+      </div>
+    </div>
   </section>
 
   <!-- Section optimized with minimal bottom padding to completely eliminate dead space above footer -->
@@ -1795,29 +1807,31 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script>
-  let lastScrollTop = 0;
   window.addEventListener("scroll", () => {
-    const header = document.getElementById("main-header");
     const backToTopBtn = document.getElementById("back-to-top-btn");
     const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
 
-    if (!header) return;
-
-    if (currentScroll > lastScrollTop && currentScroll > 120) {
-      header.classList.add("header-hidden");
-    } else {
-      header.classList.remove("header-hidden");
-    }
-    lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
-
     if (backToTopBtn) {
-      if (currentScroll > 350) {
-        backToTopBtn.classList.remove("hidden");
-      } else {
-        backToTopBtn.classList.add("hidden");
+      const shouldShow = currentScroll > 350;
+      if (shouldShow === backToTopBtn.classList.contains("hidden")) {
+        backToTopBtn.classList.toggle("hidden", !shouldShow);
       }
     }
   }, { passive: true });
+
+  document.querySelectorAll("[data-hobby-filter]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const category = button.dataset.hobbyFilter;
+      document.querySelectorAll("[data-hobby-filter]").forEach((filter) => {
+        const isActive = filter === button;
+        filter.classList.toggle("is-active", isActive);
+        filter.setAttribute("aria-pressed", String(isActive));
+      });
+      document.querySelectorAll(".hobby-card").forEach((card) => {
+        card.hidden = category !== "all" && card.dataset.hobbyCategory !== category;
+      });
+    });
+  });
 
   window.toggleFlip = function(clickedCard) {
     const allCards = document.querySelectorAll('.flip-card-container');

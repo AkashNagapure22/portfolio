@@ -1,50 +1,19 @@
-/* site-effects.css — scroll / section-transition / click / text colour effects.
+/* site-effects.css — one-time scroll reveals and lightweight click effects.
    Progressive enhancement only: all rules are scoped to [data-fx] / .fx-*
    classes that site-effects.js adds at runtime. If JS is disabled the site
    looks exactly as before. Respects prefers-reduced-motion. */
 
 @media (prefers-reduced-motion: reduce) {
-  [data-fx], .fx-shimmer { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+  [data-fx] { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
 }
 
-/* ---- scroll reveal + section-to-section transitions ----
-   Top-level sections fly/slide in from alternating sides with a slight
-   3D tilt, so moving between sections feels animated like a 3D site. ---- */
+/* ---- one-time scroll reveals ---- */
 [data-fx] {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity .6s cubic-bezier(.16, 1, .3, 1), transform .6s cubic-bezier(.16, 1, .3, 1);
-  will-change: opacity, transform;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity .45s cubic-bezier(.16, 1, .3, 1), transform .45s cubic-bezier(.16, 1, .3, 1);
 }
-[data-fx="left"]  { transform: translateX(-28px); }
-[data-fx="right"] { transform: translateX(28px); }
-[data-fx="zoom"]  { transform: scale(.96); }
-/* Even sections: rise + settle with a subtle 3D tilt. */
-[data-fx="section"] {
-  transform: translateY(56px) perspective(1100px) rotateX(5deg) scale(.985);
-  transition-duration: .7s;
-  filter: saturate(.88) brightness(.94);
-}
-/* Odd sections: sweep in from the side with a 3D yaw, alternating the motion. */
-[data-fx="section-alt"] {
-  transform: translateX(68px) perspective(1100px) rotateY(-7deg) scale(.985);
-  transition-duration: .7s;
-  filter: saturate(.88) brightness(.94);
-}
-[data-fx].fx-in   { opacity: 1; transform: none; filter: none; }
-/* Active section in the viewport gently lifts above the 3D field. */
-.fx-active {
-  filter: drop-shadow(0 12px 24px rgba(56, 189, 248, 0.10));
-}
-
-/* ---- text colour effect: shimmering gradient headlines ---- */
-.fx-shimmer {
-  background-size: 200% auto;
-  animation: fx-shimmer 8s linear infinite;
-}
-@keyframes fx-shimmer { to { background-position: 200% center; } }
+[data-fx].fx-in { opacity: 1; transform: none; }
 
 /* ---- click ripple ---- */
 .fx-ripple-host { position: relative; overflow: hidden; }
@@ -58,3 +27,356 @@
 /* ---- button press feedback ---- */
 .fx-press { transition: transform .12s ease; }
 .fx-press:active { transform: scale(.96); }
+
+#hobbies {
+  position: relative;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 12% 20%, rgba(197, 244, 106, 0.07), transparent 30rem),
+    linear-gradient(180deg, rgba(17, 22, 20, 0.28), rgba(9, 12, 11, 0.02));
+}
+
+#hobbies .hobbies-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(230px, 0.6fr);
+  align-items: end;
+  gap: clamp(2rem, 6vw, 6rem);
+  margin-bottom: 2.75rem;
+}
+
+#hobbies .hobbies-kicker,
+#hobbies .hobbies-note__index,
+#hobbies .hobby-filters__label,
+#hobbies .hobby-card__meta,
+#hobbies .hobby-card__eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#hobbies .hobbies-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--studio-accent);
+}
+
+#hobbies .hobbies-kicker__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--studio-accent);
+  box-shadow: 0 0 18px rgba(197, 244, 106, 0.7);
+  animation: hobby-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes hobby-pulse {
+  50% { box-shadow: 0 0 4px rgba(197, 244, 106, 0.35); }
+}
+
+#hobbies .hobbies-title {
+  max-width: 12ch;
+  margin-top: 1rem;
+  color: var(--studio-text);
+  font-family: 'Instrument Serif', Georgia, serif !important;
+  font-size: clamp(3.2rem, 7vw, 6rem) !important;
+  font-weight: 400;
+  letter-spacing: -0.055em !important;
+  line-height: 0.98;
+}
+
+#hobbies .hobbies-title span {
+  color: var(--studio-accent);
+  font-style: italic;
+}
+
+#hobbies .hobbies-lede {
+  max-width: 39rem;
+  margin-top: 1.25rem;
+  color: var(--studio-muted);
+  font-size: clamp(1rem, 1.5vw, 1.13rem);
+  line-height: 1.8;
+}
+
+#hobbies .hobbies-note {
+  padding: 1.25rem 0 0.25rem 1.5rem;
+  border-left: 1px solid rgba(197, 244, 106, 0.25);
+}
+
+#hobbies .hobbies-note__index {
+  color: var(--studio-muted);
+}
+
+#hobbies .hobbies-note__index span {
+  margin-left: 0.5rem;
+  color: var(--studio-accent);
+}
+
+#hobbies .hobbies-note p {
+  margin-top: 1rem;
+  color: var(--studio-muted);
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  line-height: 1.1;
+}
+
+#hobbies .hobbies-note strong {
+  color: var(--studio-text);
+  font-weight: 400;
+}
+
+#hobbies .hobbies-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+  color: var(--studio-accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+#hobbies .hobbies-jump span {
+  transition: transform 180ms ease;
+}
+
+#hobbies .hobbies-jump:hover span {
+  transform: translateY(3px);
+}
+
+#hobbies .hobby-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.1rem;
+}
+
+#hobbies .hobby-filters__label {
+  margin-right: 0.4rem;
+  color: var(--studio-muted);
+}
+
+#hobbies .hobby-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 38px;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--studio-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.025);
+  color: #bdc7bb;
+  cursor: pointer;
+  font-size: 0.78rem;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+#hobbies .hobby-filter:hover,
+#hobbies .hobby-filter.is-active {
+  border-color: rgba(197, 244, 106, 0.55);
+  background: rgba(197, 244, 106, 0.1);
+  color: var(--studio-accent);
+}
+
+#hobbies .hobby-filter span {
+  color: inherit;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.66rem;
+  opacity: 0.75;
+}
+
+#hobbies .hobby-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+#hobbies .hobby-card {
+  position: relative;
+  display: flex;
+  min-height: 350px;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 1px solid rgba(222, 239, 222, 0.14);
+  border-radius: 22px;
+  background: var(--studio-surface);
+  color: var(--studio-text);
+  isolation: isolate;
+  transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+#hobbies .hobby-card--feature {
+  grid-column: span 2;
+  min-height: 430px;
+}
+
+#hobbies .hobby-card[hidden] {
+  display: none !important;
+}
+
+#hobbies .hobby-card > img,
+#hobbies .hobby-card__shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#hobbies .hobby-card > img {
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+#hobbies .hobby-card__shade {
+  background: linear-gradient(180deg, rgba(4, 8, 6, 0.3) 0%, rgba(4, 8, 6, 0.06) 28%, rgba(4, 8, 6, 0.9) 100%);
+  transition: opacity 220ms ease;
+}
+
+#hobbies .hobby-card__meta,
+#hobbies .hobby-card__content {
+  position: relative;
+  z-index: 1;
+}
+
+#hobbies .hobby-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.1rem 0;
+  color: rgba(245, 248, 239, 0.85);
+}
+
+#hobbies .hobby-card__icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(9, 12, 11, 0.26);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+#hobbies .hobby-card__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.4rem;
+}
+
+#hobbies .hobby-card__eyebrow {
+  color: var(--studio-accent);
+  font-size: 0.62rem;
+}
+
+#hobbies .hobby-card__title {
+  margin-top: 0.35rem;
+  color: #fff;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(1.8rem, 2.6vw, 2.5rem);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+#hobbies .hobby-card__description {
+  max-width: 32rem;
+  margin-top: 0.55rem;
+  color: rgba(235, 240, 231, 0.78);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+#hobbies .hobby-card__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 38px;
+  margin-top: 1rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(9, 12, 11, 0.4);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+#hobbies .hobby-card:hover,
+#hobbies .hobby-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(197, 244, 106, 0.6);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+
+#hobbies .hobby-card:hover > img,
+#hobbies .hobby-card:focus-visible > img {
+  transform: scale(1.045);
+}
+
+#hobbies .hobby-card:hover .hobby-card__icon,
+#hobbies .hobby-card:focus-visible .hobby-card__icon {
+  transform: translate(2px, -2px);
+  border-color: var(--studio-accent);
+  background: var(--studio-accent);
+  color: #11170b;
+}
+
+#hobbies .hobby-card:hover .hobby-card__button,
+#hobbies .hobby-card:focus-visible .hobby-card__button {
+  border-color: var(--studio-accent);
+  background: var(--studio-accent);
+  color: #11170b;
+}
+
+@media (max-width: 900px) {
+  #hobbies .hobby-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #hobbies .hobby-card--feature {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  #hobbies .hobbies-intro {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  #hobbies .hobbies-note {
+    padding-top: 0;
+  }
+
+  #hobbies .hobby-filters__label {
+    flex-basis: 100%;
+    margin-bottom: 0.2rem;
+  }
+
+  #hobbies .hobby-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #hobbies .hobby-card,
+  #hobbies .hobby-card--feature {
+    grid-column: auto;
+    min-height: 330px;
+  }
+
+  #hobbies .hobby-card__content {
+    padding: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hobbies .hobbies-kicker__dot {
+    animation: none;
+  }
+}

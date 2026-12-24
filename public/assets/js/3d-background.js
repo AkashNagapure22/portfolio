@@ -16,7 +16,7 @@
     var s = document.createElement('style');
     s.id = 'bg3d-css';
     s.textContent = '#three-bg-canvas{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block}'
-      + '#cursor-trail-canvas{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:9998;pointer-events:none;display:block}'
+      + '#cursor-trail-canvas{display:none}'
       + 'body>*:not(canvas):not(script):not(style){position:relative}header,main,footer{position:relative;z-index:10}';
     document.head.appendChild(s);
   }
@@ -53,52 +53,6 @@
     var reduce = false;
     try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     loadThree(function () { if (window.THREE) initSquares(c.bg, reduce); });
-    /* The cursor trail is pure decoration: skip it for reduced-motion users. */
-    if (!reduce) initTrail(c.trail);
-  }
-  /* ---- 2D cursor trail (spring line) ---- */
-  function initTrail(canvas) {
-    if (!canvas || canvas.__wired) return;
-    canvas.__wired = true;
-    try {
-      var ctx = canvas.getContext('2d');
-      var W = canvas.width = window.innerWidth, H = canvas.height = window.innerHeight;
-      window.addEventListener('resize', function () { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
-      var mx = W / 2, my = H / 2;
-      window.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; kick(); }, { passive: true });
-      window.addEventListener('touchmove', function (e) { if (e.touches[0]) { mx = e.touches[0].clientX; my = e.touches[0].clientY; } kick(); }, { passive: true });
-      var N = 20, pts = [];
-      for (var i = 0; i < N; i++) pts.push({ x: mx, y: my, dx: 0, dy: 0 });
-      /* Draw only while the trail is still settling. When the pointer stops the
-         points converge, the line collapses to a dot and the rAF loop parks
-         itself until the next pointer move (no idle CPU burn). */
-      var running = false;
-      function draw() {
-        var settled = true;
-        ctx.clearRect(0, 0, W, H);
-        ctx.beginPath();
-        ctx.moveTo(pts[0].x, pts[0].y);
-        for (var i = 1; i < N; i++) {
-          var p = pts[i], q = pts[i - 1];
-          p.dx += (q.x - p.x) * 0.25; p.dx *= 0.5; p.x += p.dx;
-          p.dy += (q.y - p.y) * 0.25; p.dy *= 0.5; p.y += p.dy;
-          if (Math.abs(p.dx) > 0.4 || Math.abs(p.dy) > 0.4) settled = false;
-          ctx.lineTo(p.x, p.y);
-        }
-        var h = pts[0];
-        h.dx += (mx - h.x) * 0.25; h.dx *= 0.5; h.x += h.dx;
-        h.dy += (my - h.y) * 0.25; h.dy *= 0.5; h.y += h.dy;
-        if (Math.abs(h.dx) > 0.4 || Math.abs(h.dy) > 0.4) settled = false;
-        ctx.strokeStyle = 'rgba(56,189,248,0.6)';
-        ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-        ctx.stroke();
-        if (settled) { running = false; return; }
-        requestAnimationFrame(draw);
-      }
-      function kick() {
-        if (!running) { running = true; requestAnimationFrame(draw); }
-      }
-    } catch (e) {}
   }
 
   /* ---- DYNAMIC 3D SQUARE particles + grid, mouse-follow parallax ---- */
@@ -144,11 +98,24 @@
       var target = { x: 0, y: 0 };
       var scrollTarget = 0;
       var scrollSmooth = 0;
+      var running = true;
+      var scrollResumeTimer;
+      var tick;
       function readScroll() {
         try {
           var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
           scrollTarget = Math.min(1, Math.max(0, (window.scrollY || window.pageYOffset || 0) / max));
         } catch (e) { scrollTarget = 0; }
+      }
+      function pauseWhileScrolling() {
+        readScroll();
+        if (reduceMotion) return;
+        running = false;
+        clearTimeout(scrollResumeTimer);
+        scrollResumeTimer = setTimeout(function () {
+          running = !document.hidden;
+          if (running) requestAnimationFrame(tick);
+        }, 180);
       }
       window.addEventListener('mousemove', function (e) {
         target.x = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
@@ -159,7 +126,7 @@
         target.x = (e.touches[0].clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
         target.y = (e.touches[0].clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
       }, { passive: true });
-      window.addEventListener('scroll', readScroll, { passive: true });
+      window.addEventListener('scroll', pauseWhileScrolling, { passive: true });
       window.addEventListener('resize', readScroll, { passive: true });
       readScroll();
       camera.lookAt(scene.position);
@@ -204,12 +171,11 @@
         renderer.render(scene, camera);
       } else {
         var clock = (window.THREE.Clock) ? new THREE.Clock() : null;
-        var running = true;
         document.addEventListener('visibilitychange', function () {
           running = !document.hidden;
           if (running) requestAnimationFrame(tick);
         });
-        function tick() {
+        tick = function () {
           if (!running) return;
           var t = clock ? clock.getElapsedTime() : (Date.now() / 1000);
           pointer.x += (target.x - pointer.x) * 0.06;
@@ -249,7 +215,7 @@
           camera.lookAt(scene.position);
           renderer.render(scene, camera);
           requestAnimationFrame(tick);
-        }
+        };
         requestAnimationFrame(tick);
       }
       var rt;
