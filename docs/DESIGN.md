@@ -133,8 +133,9 @@ Cards use a consistent 18px radius; buttons and status pills use rounded geometr
 - **Motion:** brief hover transitions; the desktop hero portrait responds to
   pointer position and returns to rest on exit. Project cards enter in a slow
   left-to-right stagger in a horizontally scrollable row. Work-history roles
-  sit in a horizontal selector with one shared details panel. Nonessential
-  movement respects reduced-motion preferences. Secondary navigation is
+  sit in a keyboard-navigable role rail beside a shared details panel, which
+  stacks below the role list on mobile. Nonessential movement respects
+  reduced-motion preferences. Secondary navigation is
   grouped in a keyboard-native Explore menu, and the field-notes strip stays
   static.
 

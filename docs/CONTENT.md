@@ -95,10 +95,10 @@ akashnagapure.in/
 - Each badge: image + name + date, clickable for confetti
 
 ### 5. Work Experience (`#experience`)
-- Vertical timeline
+- Keyboard-navigable role selector with a shared details panel
 - Each role: company, title, dates, location
-- Bullet points with tech highlights
-- Skill icon carousel per role
+- Bullet points and skill icons for the selected role
+- Role selector stacks above details on mobile
 
 ### 6. Education & Core Values (`#education`)
 - Education cards (academic background)

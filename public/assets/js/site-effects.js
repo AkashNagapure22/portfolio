@@ -31,17 +31,23 @@
       experiencePanel.className = 'experience-detail-panel';
       experiencePanel.id = 'experience-detail-panel';
       experiencePanel.hidden = true;
+      experiencePanel.setAttribute('role', 'tabpanel');
+      experiencePanel.tabIndex = 0;
 
       var panelHeading = document.createElement('div');
       panelHeading.className = 'experience-panel-heading';
       var panelTitle = document.createElement('h3');
       panelTitle.className = 'experience-panel-title';
-      var closePanel = document.createElement('button');
-      closePanel.className = 'experience-panel-close';
-      closePanel.type = 'button';
-      closePanel.setAttribute('aria-label', 'Close work experience details');
+      var panelMeta = document.createElement('div');
+      panelMeta.className = 'experience-panel-meta';
+      var panelEmployer = document.createElement('p');
+      panelEmployer.className = 'experience-panel-employer';
+      var panelPeriod = document.createElement('p');
+      panelPeriod.className = 'experience-panel-period';
       panelHeading.appendChild(panelTitle);
-      panelHeading.appendChild(closePanel);
+      panelMeta.appendChild(panelEmployer);
+      panelMeta.appendChild(panelPeriod);
+      panelHeading.appendChild(panelMeta);
 
       var panelBody = document.createElement('div');
       panelBody.className = 'experience-panel-body';
@@ -51,25 +57,32 @@
       var activeEntry = null;
       var activeToggle = null;
       var activeDetails = null;
-      function closeExperiencePanel() {
-        if (!activeEntry || !activeToggle || !activeDetails) return;
-        activeToggle.setAttribute('aria-expanded', 'false');
-        activeDetails.hidden = true;
-        activeEntry.appendChild(activeDetails);
-        panelBody.replaceChildren();
-        experiencePanel.hidden = true;
-        activeEntry = null;
-        activeToggle = null;
-        activeDetails = null;
+      var experienceTabs = [];
+      function activateExperience(entry, toggle, details, focusToggle) {
+        if (activeDetails && activeDetails !== details) {
+          activeDetails.hidden = true;
+          activeEntry.appendChild(activeDetails);
+          activeToggle.setAttribute('aria-selected', 'false');
+          activeToggle.tabIndex = -1;
+        }
+        details.hidden = false;
+        panelBody.replaceChildren(details);
+        panelTitle.textContent = toggle.querySelector('.experience-option-title').textContent;
+        panelEmployer.textContent = toggle.querySelector('.experience-option-employer').textContent;
+        panelPeriod.textContent = toggle.querySelector('.experience-option-period').textContent;
+        experiencePanel.setAttribute('aria-labelledby', toggle.id);
+        experiencePanel.hidden = false;
+        toggle.setAttribute('aria-selected', 'true');
+        toggle.tabIndex = 0;
+        activeEntry = entry;
+        activeToggle = toggle;
+        activeDetails = details;
+        if (focusToggle) toggle.focus();
       }
 
-      closePanel.addEventListener('click', function () {
-        var toggleToFocus = activeToggle;
-        closeExperiencePanel();
-        if (toggleToFocus) toggleToFocus.focus();
-      });
-
       experienceTimeline.className = 'experience-list';
+      experienceTimeline.setAttribute('role', 'tablist');
+      experienceTimeline.setAttribute('aria-orientation', 'vertical');
       experienceTimeline.setAttribute('aria-label', 'Work experience roles');
       experienceEntries.forEach(function (entry) {
         var content = entry.querySelector(':scope > div:last-child');
@@ -83,8 +96,11 @@
         var toggle = document.createElement('button');
         toggle.className = 'experience-toggle';
         toggle.type = 'button';
-        toggle.setAttribute('aria-expanded', 'false');
+        toggle.id = 'experience-tab-' + experienceTabs.length;
+        toggle.setAttribute('role', 'tab');
+        toggle.setAttribute('aria-selected', 'false');
         toggle.setAttribute('aria-controls', experiencePanel.id);
+        toggle.tabIndex = -1;
         var titleText = heading.textContent.trim();
         var title = document.createElement('span');
         title.className = 'experience-option-title';
@@ -100,8 +116,13 @@
         toggle.appendChild(title);
         if (employer.textContent) toggle.appendChild(employer);
         if (period.textContent) toggle.appendChild(period);
+        experienceTabs.push(toggle);
 
+        var roleHeadingContainer = heading.parentElement.parentElement;
         heading.remove();
+        if (company) company.remove();
+        if (date) date.remove();
+        if (!roleHeadingContainer.textContent.trim()) roleHeadingContainer.remove();
         while (content.firstElementChild) {
           details.appendChild(content.firstElementChild);
         }
@@ -109,22 +130,40 @@
         entry.replaceChildren(toggle, details);
 
         toggle.addEventListener('click', function () {
-          if (activeToggle === toggle) {
-            closeExperiencePanel();
+          activateExperience(entry, toggle, details, false);
+        });
+        toggle.addEventListener('keydown', function (event) {
+          var currentIndex = experienceTabs.indexOf(toggle);
+          var nextIndex = currentIndex;
+          if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+            nextIndex = (currentIndex + 1) % experienceTabs.length;
+          } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+            nextIndex = (currentIndex - 1 + experienceTabs.length) % experienceTabs.length;
+          } else if (event.key === 'Home') {
+            nextIndex = 0;
+          } else if (event.key === 'End') {
+            nextIndex = experienceTabs.length - 1;
+          } else {
             return;
           }
-          closeExperiencePanel();
-          details.hidden = false;
-          panelTitle.textContent = titleText;
-          panelBody.appendChild(details);
-          experiencePanel.hidden = false;
-          toggle.setAttribute('aria-expanded', 'true');
-          activeEntry = entry;
-          activeToggle = toggle;
-          activeDetails = details;
+          event.preventDefault();
+          var nextToggle = experienceTabs[nextIndex];
+          var nextEntry = nextToggle.parentElement;
+          var nextDetails = nextToggle === activeToggle
+            ? activeDetails
+            : nextEntry.querySelector('.experience-details');
+          activateExperience(nextEntry, nextToggle, nextDetails, true);
         });
       });
-      experienceTimeline.parentNode.insertBefore(experiencePanel, experienceTimeline.nextSibling);
+      if (experienceTabs.length) {
+        var experienceWorkspace = document.createElement('div');
+        experienceWorkspace.className = 'experience-workspace';
+        experienceTimeline.parentNode.insertBefore(experienceWorkspace, experienceTimeline);
+        experienceWorkspace.appendChild(experienceTimeline);
+        experienceWorkspace.appendChild(experiencePanel);
+        var firstToggle = experienceTabs[0];
+        activateExperience(firstToggle.parentElement, firstToggle, firstToggle.parentElement.querySelector('.experience-details'), false);
+      }
     }
 
     if (reduce) return;

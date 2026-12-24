@@ -433,19 +433,16 @@ footer button:focus-visible {
   scroll-snap-align: start;
 }
 
-#projects > .max-w-7xl > .grid::-webkit-scrollbar,
-#experience .experience-list::-webkit-scrollbar {
+#projects > .max-w-7xl > .grid::-webkit-scrollbar {
   height: 0.55rem;
 }
 
-#projects > .max-w-7xl > .grid::-webkit-scrollbar-track,
-#experience .experience-list::-webkit-scrollbar-track {
+#projects > .max-w-7xl > .grid::-webkit-scrollbar-track {
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.06);
 }
 
-#projects > .max-w-7xl > .grid::-webkit-scrollbar-thumb,
-#experience .experience-list::-webkit-scrollbar-thumb {
+#projects > .max-w-7xl > .grid::-webkit-scrollbar-thumb {
   border-radius: 99px;
   background: rgba(197, 244, 106, 0.52);
 }
@@ -491,60 +488,70 @@ footer button:focus-visible {
   }
 }
 
+#experience .experience-workspace {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.72fr) minmax(0, 1.8fr);
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
 #experience .experience-list {
-  display: flex;
-  gap: 0.75rem;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  padding: 0.25rem 0.25rem 0.85rem;
-  scroll-padding-inline: 0.25rem;
-  scroll-snap-type: x mandatory;
-  scrollbar-color: rgba(197, 244, 106, 0.4) rgba(255, 255, 255, 0.05);
-  scrollbar-width: thin;
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+  min-width: 0;
 }
 
 #experience .experience-entry {
   min-width: 0;
-  flex: 0 0 clamp(14rem, 19vw, 15.5rem);
-  scroll-snap-align: start;
 }
 
 #experience .experience-toggle {
+  position: relative;
   display: grid;
   width: 100%;
-  min-height: 8.5rem;
-  align-content: start;
-  gap: 0.65rem;
-  padding: 1rem;
+  min-height: 0;
+  align-content: center;
+  gap: 0.4rem;
+  padding: 0.95rem 2.5rem 0.95rem 1rem;
   border: 1px solid var(--studio-line);
-  border-radius: 16px;
-  background:
-    radial-gradient(ellipse at 100% 0%, rgba(197, 244, 106, 0.08), transparent 70%),
-    linear-gradient(145deg, rgba(23, 29, 25, 0.92), rgba(14, 19, 16, 0.92));
+  border-radius: 14px;
+  background: rgba(18, 23, 20, 0.76);
   color: var(--studio-text);
   cursor: pointer;
   text-align: left;
   transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
-#experience .experience-toggle:hover,
-#experience .experience-toggle[aria-expanded="true"] {
-  border-color: rgba(197, 244, 106, 0.42);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+#experience .experience-toggle:hover {
+  border-color: rgba(197, 244, 106, 0.3);
+  background: rgba(24, 31, 26, 0.9);
+}
+
+#experience .experience-toggle[aria-selected="true"] {
+  border-color: rgba(197, 244, 106, 0.46);
+  background: rgba(197, 244, 106, 0.08);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+}
+
+#experience .experience-toggle:focus-visible,
+#experience .experience-detail-panel:focus-visible {
+  outline: 2px solid var(--studio-accent);
+  outline-offset: 3px;
 }
 
 #experience .experience-option-title {
-  overflow: hidden;
-  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  color: var(--studio-text);
+  font-size: 0.88rem;
   font-weight: 700;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.35;
 }
 
 #experience .experience-option-employer {
   overflow: hidden;
   color: var(--studio-muted);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   line-height: 1.4;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -559,18 +566,20 @@ footer button:focus-visible {
 }
 
 #experience .experience-toggle::after {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
   width: 0.5rem;
   height: 0.5rem;
-  margin-top: 0.2rem;
-  border-right: 2px solid var(--studio-accent);
-  border-bottom: 2px solid var(--studio-accent);
+  border-top: 1.5px solid var(--studio-muted);
+  border-right: 1.5px solid var(--studio-muted);
   content: "";
-  transform: rotate(45deg);
-  transition: transform 180ms ease;
+  transform: translateY(-50%) rotate(45deg);
+  transition: border-color 180ms ease, transform 180ms ease;
 }
 
-#experience .experience-toggle[aria-expanded="true"]::after {
-  transform: rotate(225deg);
+#experience .experience-toggle[aria-selected="true"]::after {
+  border-color: var(--studio-accent);
 }
 
 #experience .experience-details[hidden],
@@ -579,68 +588,76 @@ footer button:focus-visible {
 }
 
 #experience .experience-detail-panel:not([hidden]) {
-  margin-top: 1rem;
-  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  min-width: 0;
+  padding: clamp(1.2rem, 2.6vw, 2rem);
   border: 1px solid var(--studio-line);
   border-radius: 18px;
-  background: linear-gradient(145deg, rgba(23, 29, 25, 0.94), rgba(14, 19, 16, 0.9));
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(197, 244, 106, 0.055), transparent 48%),
+    linear-gradient(145deg, rgba(23, 29, 25, 0.94), rgba(14, 19, 16, 0.92));
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
   animation: experience-details-open 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 #experience .experience-panel-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--studio-line);
 }
 
 #experience .experience-panel-title {
   margin: 0;
   color: var(--studio-text);
   font-family: 'Instrument Serif', Georgia, serif !important;
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
   font-weight: 400;
   letter-spacing: -0.025em;
+  line-height: 1.1;
 }
 
-#experience .experience-panel-close {
-  position: relative;
-  width: 2.5rem;
-  height: 2.5rem;
-  flex: 0 0 auto;
-  border: 1px solid var(--studio-line);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.035);
-  cursor: pointer;
+#experience .experience-panel-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
 }
 
-#experience .experience-panel-close::before,
-#experience .experience-panel-close::after {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0.85rem;
-  height: 1px;
-  background: var(--studio-muted);
-  content: "";
+#experience .experience-panel-employer,
+#experience .experience-panel-period {
+  margin: 0;
 }
 
-#experience .experience-panel-close::before {
-  transform: translate(-50%, -50%) rotate(45deg);
+#experience .experience-panel-employer {
+  color: var(--studio-mint);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
-#experience .experience-panel-close::after {
-  transform: translate(-50%, -50%) rotate(-45deg);
+#experience .experience-panel-period {
+  color: var(--studio-muted);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
 }
 
-#experience .experience-panel-close:hover {
-  border-color: rgba(197, 244, 106, 0.45);
+#experience .experience-panel-body > ul {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+#experience .experience-panel-body > ul li + li {
+  margin-top: 0.7rem;
 }
 
 #experience .experience-details > div.w-full.overflow-hidden {
-  padding-top: 3rem;
+  margin-top: 1.25rem;
+  padding-top: 2.6rem;
+  border-top: 1px solid var(--studio-line);
 }
 
 @keyframes experience-details-open {
@@ -651,6 +668,12 @@ footer button:focus-visible {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #experience .experience-detail-panel:not([hidden]) {
+    animation: none;
   }
 }
 
@@ -744,8 +767,30 @@ footer#site-footer a:hover {
     flex-basis: min(84vw, 22rem);
   }
 
-  #experience .experience-entry {
-    flex-basis: min(82vw, 20rem);
+  #experience .experience-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #experience .experience-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  #experience .experience-toggle {
+    height: 100%;
+    padding: 0.8rem 2rem 0.8rem 0.8rem;
+  }
+
+  #experience .experience-option-title {
+    font-size: 0.8rem;
+  }
+
+  #experience .experience-option-employer {
+    white-space: normal;
+  }
+
+  #experience .experience-toggle::after {
+    right: 0.75rem;
   }
 
   #home h1 {
