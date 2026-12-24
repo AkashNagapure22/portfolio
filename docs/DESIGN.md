@@ -131,9 +131,11 @@ Cards use a consistent 18px radius; buttons and status pills use rounded geometr
   keyboard focus.
 - **Status labels:** compact IBM Plex Mono text with a steady, non-pulsing marker.
 - **Motion:** brief hover transitions; the desktop hero portrait responds to
-  pointer position and returns to rest on exit. Portrait tilt is disabled for
-  touch and reduced-motion preferences. Secondary navigation is grouped in a
-  keyboard-native Explore menu, and the field-notes strip stays static.
+  pointer position and returns to rest on exit. Project cards enter in a slow
+  left-to-right stagger; work-history details open from one-line role controls.
+  Nonessential movement respects reduced-motion preferences. Secondary
+  navigation is grouped in a keyboard-native Explore menu, and the field-notes
+  strip stays static.
 
 ## Reference
 

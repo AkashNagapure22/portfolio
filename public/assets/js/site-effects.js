@@ -16,14 +16,52 @@
     l.id = 'fx-css'; l.rel = 'stylesheet'; l.href = '/assets/css/site-effects.css';
     document.head.appendChild(l);
   }
-  if (reduce) return;
-
   function ready(fn) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
   }
 
   ready(function () {
+    var experienceTimeline = document.querySelector('#experience .space-y-16.relative');
+    if (experienceTimeline) {
+      Array.prototype.forEach.call(experienceTimeline.children, function (entry, index) {
+        if (!entry.classList.contains('group')) return;
+        var content = entry.querySelector(':scope > div:last-child');
+        var heading = content && content.querySelector(':scope > div:first-child h3');
+        if (!content || !heading) return;
+
+        var details = document.createElement('div');
+        details.className = 'experience-details';
+        details.id = 'experience-details-' + (index + 1);
+        details.hidden = true;
+
+        var toggle = document.createElement('button');
+        toggle.className = 'experience-toggle';
+        toggle.type = 'button';
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-controls', details.id);
+        var title = document.createElement('span');
+        title.textContent = heading.textContent.trim();
+        toggle.appendChild(title);
+
+        heading.className = 'experience-heading';
+        heading.replaceChildren(toggle);
+        content.insertBefore(heading, content.firstElementChild);
+        while (content.children.length > 1) {
+          details.appendChild(content.children[1]);
+        }
+        content.appendChild(details);
+
+        toggle.addEventListener('click', function () {
+          var expanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!expanded));
+          details.hidden = expanded;
+        });
+      });
+    }
+
+    if (reduce) return;
+
     var main = document.querySelector('main') || document.body;
     var exploreMenu = document.querySelector('header#main-header .nav-explore');
     if (exploreMenu) {
@@ -57,6 +95,27 @@
           portraitSurface.style.removeProperty('--portrait-tilt-y');
         });
       }
+    }
+
+    var projectCards = document.querySelectorAll('#projects .flip-card-container');
+    if ('IntersectionObserver' in window && projectCards.length) {
+      var projectObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('project-card-arrive');
+          projectObserver.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+      var columns = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+      Array.prototype.forEach.call(projectCards, function (card, index) {
+        card.style.setProperty('--project-stagger', (index % columns) * 520 + 'ms');
+        projectObserver.observe(card);
+      });
+    } else {
+      Array.prototype.forEach.call(projectCards, function (card) {
+        card.classList.add('project-card-arrive');
+      });
     }
 
     /* ---------- one-time scroll reveals ---------- */
