@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" name="viewport" />
   <title>Akash Nagapure | Technical Blogs & Enterprise Labs</title>
-  <meta name="description" content="Explore in-depth tutorials and expert insights on Microsoft Intune, Configuration Manager, AVD, VMware, and cloud technologies by Akash Nagapure." />
+  <meta name="description" content="Endpoint engineering field guides for Intune, Configuration Manager, PowerShell, virtual desktops, and release safety, with validation and recovery steps." />
   <link rel="canonical" href="https://blogs.akashnagapure.in/" />
   <meta name="geo.region" content="IN-MH" />
   <meta name="geo.placename" content="Pune, Maharashtra, India" />
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://blogs.akashnagapure.in/" />
   <meta property="og:title" content="Akash Nagapure | Technical Blogs & Enterprise Labs" />
-  <meta property="og:description" content="Explore in-depth tutorials and expert insights on Microsoft Intune, Configuration Manager, AVD, VMware, and cloud technologies by Akash Nagapure." />
+  <meta property="og:description" content="Endpoint engineering field guides for Intune, Configuration Manager, PowerShell, virtual desktops, and release safety, with validation and recovery steps." />
   <meta property="og:image" content="https://www.akashnagapure.in/images/Main_Page_Images/hobby_homelab.avif" />
 
   
@@ -23,7 +23,7 @@
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://blogs.akashnagapure.in/" />
   <meta property="twitter:title" content="Akash Nagapure | Technical Blogs & Enterprise Labs" />
-  <meta property="twitter:description" content="Explore in-depth tutorials and expert insights on Microsoft Intune, Configuration Manager, AVD, VMware, and cloud technologies by Akash Nagapure." />
+  <meta property="twitter:description" content="Endpoint engineering field guides for Intune, Configuration Manager, PowerShell, virtual desktops, and release safety, with validation and recovery steps." />
   <meta property="twitter:image" content="https://www.akashnagapure.in/images/Main_Page_Images/hobby_homelab.avif" />
   <meta property="og:site_name" content="Akash Nagapure" />
 
@@ -34,7 +34,7 @@
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Akash Nagapure | Technical Blogs & Enterprise Labs",
-    "description": "Explore in-depth tutorials and expert insights on Microsoft Intune, Configuration Manager, IT administration, AVD, VMware, and cloud technologies by Akash Nagapure.",
+    "description": "Endpoint engineering field guides for Intune, Configuration Manager, PowerShell, virtual desktops, and release safety, with validation and recovery steps.",
     "url": "https://blogs.akashnagapure.in/",
     "inLanguage": "en",
     "isPartOf": {
@@ -76,10 +76,10 @@
         "url": "https://www.akashnagapure.in/Main_page_data/Logo.avif"
       }
     },
-    "dateModified": "2026-09-18",
+    "dateModified": "2026-12-24",
     "hasPart": {
       "@type": "ItemList",
-      "numberOfItems": 23,
+      "numberOfItems": 24,
       "itemListElement": [
         {
           "@type": "BlogPosting",
@@ -95,6 +95,11 @@
           "@type": "BlogPosting",
           "headline": "Advanced AVD Host Pool Auto-Scaling",
           "url": "https://www.akashnagapure.in/Blogs/avd-host-pool-scaling.html"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "The Endpoint Release Engineering Playbook",
+          "url": "https://www.akashnagapure.in/Blogs/endpoint-release-engineering-playbook.html"
         },
         {
           "@type": "BlogPosting",
@@ -431,19 +436,22 @@
     <h1 class="font-sans text-4xl sm:text-6xl font-extrabold text-white tracking-tight">
       Architecture <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-400 to-teal-400">Blog</span>
     </h1>
-    <p class="font-sans text-slate-400 text-base sm:text-lg font-light">
-      Latest field notes, guides, and updates from Akash Nagapure.
+    <p class="font-sans text-slate-400 text-base sm:text-lg font-light max-w-3xl leading-relaxed">
+      Field-tested patterns for shipping endpoint changes safely: from application packaging and compliance signals to virtual desktop operations and fleet automation. Each guide includes decisions, validation steps, and operational trade-offs.
     </p>
+    <div class="flex flex-col sm:flex-row gap-3 pt-4 max-w-3xl">
+      <label for="blog-search" class="sr-only">Search technical guides</label>
+      <input id="blog-search" type="search" oninput="filterBlogs(this.value)" placeholder="Search guides, tools, or deployment stages…" class="w-full sm:max-w-md px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20 font-sans text-sm" autocomplete="off" />
+      <p id="article-count" class="text-slate-400 text-xs font-mono self-center" aria-live="polite"></p>
+    </div>
 
-    <div class="flex flex-wrap gap-2 pt-4">
-      <button class="filter-pill active" id="pill-all" onclick="filterCategory('all', this)">All 23</button>
-      <button class="filter-pill" id="pill-intune" onclick="filterCategory('intune', this)">Microsoft Intune 4</button>
-      <button class="filter-pill" id="pill-sccm" onclick="filterCategory('sccm', this)">SCCM / MECM 7</button>
-      <button class="filter-pill" id="pill-w365" onclick="filterCategory('w365', this)">Windows 365 2</button>
-      <button class="filter-pill" id="pill-avd" onclick="filterCategory('avd', this)">Azure Virtual Desktop 2</button>
-      <button class="filter-pill" id="pill-vmware" onclick="filterCategory('vmware', this)">VMware / Horizon 2</button>
-      <button class="filter-pill" id="pill-powershell" onclick="filterCategory('powershell', this)">PowerShell 5</button>
-      <button class="filter-pill" id="pill-ad" onclick="filterCategory('ad', this)">Active Directory 1</button>
+    <div class="flex flex-wrap gap-2 pt-2" role="group" aria-label="Filter technical guides by topic">
+      <button class="filter-pill active" data-category="all" data-label="All guides" aria-pressed="true" onclick="filterCategory('all', this)">All guides</button>
+      <button class="filter-pill" data-category="intune" data-label="Microsoft Intune" aria-pressed="false" onclick="filterCategory('intune', this)">Microsoft Intune</button>
+      <button class="filter-pill" data-category="sccm" data-label="Configuration Manager" aria-pressed="false" onclick="filterCategory('sccm', this)">Configuration Manager</button>
+      <button class="filter-pill" data-category="vdi" data-label="Virtual desktops" aria-pressed="false" onclick="filterCategory('vdi', this)">Virtual desktops</button>
+      <button class="filter-pill" data-category="powershell" data-label="PowerShell & Graph" aria-pressed="false" onclick="filterCategory('powershell', this)">PowerShell &amp; Graph</button>
+      <button class="filter-pill" data-category="engineering" data-label="Engineering practice" aria-pressed="false" onclick="filterCategory('engineering', this)">Engineering practice</button>
     </div>
   </div>
 
@@ -676,7 +684,7 @@
     </a>
 
     <!-- 12. Windows 365 Enterprise Provisioning -->
-    <a href="/Blogs/windows-365-enterprise-provisioning.html" class="blog-card flex flex-col justify-between searchable-card group cursor-pointer" data-category="w365">
+    <a href="/Blogs/windows-365-enterprise-provisioning.html" class="blog-card flex flex-col justify-between searchable-card group cursor-pointer" data-category="vdi">
       <div>
         <div class="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
           <img src="https://www.akashnagapure.in/images/Blogs_Images/AutopatchA-Z.avif" alt="Windows 365 Enterprise" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://www.akashnagapure.in/Main_page_data/placeholder.gif';" />
@@ -696,7 +704,7 @@
     </a>
 
     <!-- 13. Windows 365 Resilience Monitoring -->
-    <a href="/Blogs/windows-365-resilience-monitoring.html" class="blog-card flex flex-col justify-between searchable-card group cursor-pointer" data-category="w365">
+    <a href="/Blogs/windows-365-resilience-monitoring.html" class="blog-card flex flex-col justify-between searchable-card group cursor-pointer" data-category="vdi">
       <div>
         <div class="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
           <img src="https://www.akashnagapure.in/images/Blogs_Images/AutopatchA-Z.avif" alt="Windows 365 Monitoring" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://www.akashnagapure.in/Main_page_data/placeholder.gif';" />
@@ -716,7 +724,7 @@
     </a>
 
     <!-- 14. AVD Host Pool Scaling -->
-    <a href="/Blogs/avd-host-pool-scaling.html" class="blog-card flex flex-col justify-between searchable-card group cursor-pointer" data-category="avd">
+    <a href="/Blogs/avd-host-pool-scaling.html" class="blog-card flex flex-col justify-between searchable-card group cursor-pointer" data-category="vdi">
       <div>
         <div class="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
           <img src="https://www.akashnagapure.in/images/Blogs_Images/AutopatchA-Z.avif" alt="AVD Scaling" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://www.akashnagapure.in/Main_page_data/placeholder.gif';" />
@@ -736,7 +744,7 @@
     </a>
 
     <!-- 15. AVD FSLogix Profile Containers -->
-    <a href="/Blogs/avd-fslogix-profile-containers.html" class="blog-card flex flex-col justify-between searchable-card group cursor-pointer" data-category="avd">
+    <a href="/Blogs/avd-fslogix-profile-containers.html" class="blog-card flex flex-col justify-between searchable-card group cursor-pointer" data-category="vdi">
       <div>
         <div class="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
           <img src="https://www.akashnagapure.in/images/Blogs_Images/AutopatchA-Z.avif" alt="FSLogix Profiles" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://www.akashnagapure.in/Main_page_data/placeholder.gif';" />
@@ -756,7 +764,7 @@
     </a>
 
     <!-- 16. VMware Horizon Instant Clones -->
-    <a href="/Blogs/vmware-horizon-instant-clones.html" class="blog-card flex flex-col justify-between searchable-card group cursor-pointer" data-category="vmware">
+    <a href="/Blogs/vmware-horizon-instant-clones.html" class="blog-card flex flex-col justify-between searchable-card group cursor-pointer" data-category="vdi">
       <div>
         <div class="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
           <img src="https://www.akashnagapure.in/images/Blogs_Images/AutopatchA-Z.avif" alt="VMware Horizon" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://www.akashnagapure.in/Main_page_data/placeholder.gif';" />
@@ -776,7 +784,7 @@
     </a>
 
     <!-- 17. VMware DEM Profile Management -->
-    <a href="/Blogs/vmware-dem-profile-management.html" class="blog-card flex flex-col justify-between searchable-card group cursor-pointer" data-category="vmware">
+    <a href="/Blogs/vmware-dem-profile-management.html" class="blog-card flex flex-col justify-between searchable-card group cursor-pointer" data-category="vdi">
       <div>
         <div class="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
           <img src="https://www.akashnagapure.in/images/Blogs_Images/AutopatchA-Z.avif" alt="Dynamic Environment Manager" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://www.akashnagapure.in/Main_page_data/placeholder.gif';" />
@@ -895,23 +903,42 @@
       </div>
     </a>
 
-    <!-- 23. Active Directory GPO Migration -->
-    <a href="/Blogs/intune-compliance-policies.html" class="blog-card flex flex-col justify-between searchable-card group cursor-pointer" data-category="ad">
+    <!-- 23. Intune Compliance Policy Architecture -->
+    <a href="/Blogs/intune-compliance-policies.html" class="blog-card flex flex-col justify-between searchable-card group cursor-pointer" data-category="intune">
       <div>
         <div class="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
           <img src="https://www.akashnagapure.in/images/Blogs_Images/AutopatchA-Z.avif" alt="GPO Migration" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://www.akashnagapure.in/Main_page_data/placeholder.gif';" />
         </div>
         <div class="p-6 space-y-2">
           <div class="flex flex-col">
-            <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400">Active Directory / GPO</span>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-sky-400">Intune / Compliance</span>
             <span class="text-[11px] font-mono text-slate-500 mt-0.5">June 08, 2026</span>
           </div>
-          <h2 class="text-xl font-bold text-white tracking-tight leading-snug">Migrating Legacy GPOs to Intune</h2>
-          <p class="text-slate-400 text-xs leading-relaxed font-light">Utilize Policy Analytics to map on-premises Group Policies directly to cloud settings.</p>
+          <h2 class="text-xl font-bold text-white tracking-tight leading-snug">Intune Compliance Policy Architecture</h2>
+          <p class="text-slate-400 text-xs leading-relaxed font-light">Build clear compliance signals with scoped assignments, grace periods, and practical remediation paths.</p>
         </div>
       </div>
       <div class="p-6 pt-0 flex items-center text-xs font-mono font-bold text-amber-400 gap-1">
         <span>Read Article</span> <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+      </div>
+    </a>
+
+    <a href="/Blogs/endpoint-release-engineering-playbook.html" class="blog-card flex flex-col justify-between searchable-card group cursor-pointer" data-category="engineering">
+      <div>
+        <div class="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
+          <img src="https://www.akashnagapure.in/images/Blogs_Images/AutopatchA-Z.avif" alt="Endpoint release engineering workflow" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.onerror=null; this.src='https://www.akashnagapure.in/Main_page_data/placeholder.gif';" />
+        </div>
+        <div class="p-6 space-y-2">
+          <div class="flex flex-col">
+            <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400">Engineering / Release safety</span>
+            <span class="text-[11px] font-mono text-slate-500 mt-0.5">December 24, 2026</span>
+          </div>
+          <h2 class="text-xl font-bold text-white tracking-tight leading-snug">The Endpoint Release Engineering Playbook</h2>
+          <p class="text-slate-400 text-xs leading-relaxed font-light">A practical change lifecycle with evidence-based promotion gates, telemetry signals, and rollback planning for managed fleets.</p>
+        </div>
+      </div>
+      <div class="p-6 pt-0 flex items-center text-xs font-mono font-bold text-emerald-400 gap-1">
+        <span>Read Playbook</span> <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
       </div>
     </a>
 
@@ -974,6 +1001,25 @@
 
       if (prevBtn) prevBtn.disabled = currentPage <= 1;
       if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+
+      const count = document.getElementById('article-count');
+      if (count) {
+        const total = document.querySelectorAll('.searchable-card').length;
+        const matches = matchingCards().length;
+        count.textContent = searchQuery || activeCategory !== 'all'
+          ? `${matches} of ${total} guides`
+          : `${total} practical guides`;
+      }
+
+      document.querySelectorAll('.filter-pill').forEach((pill) => {
+        const category = pill.getAttribute('data-category');
+        const label = pill.getAttribute('data-label');
+        if (!category || !label) return;
+        const countForCategory = category === 'all'
+          ? document.querySelectorAll('.searchable-card').length
+          : document.querySelectorAll(`.searchable-card[data-category="${category}"]`).length;
+        pill.textContent = `${label} ${countForCategory}`;
+      });
     }
 
     function applyPaging() {
@@ -998,6 +1044,24 @@
         const grid = document.getElementById('blog-grid');
         if (grid && grid.scrollIntoView) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
+    }
+
+    function filterCategory(category, btn) {
+      document.querySelectorAll('.filter-pill').forEach((pill) => {
+        pill.classList.remove('active');
+        pill.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      activeCategory = category;
+      currentPage = 1;
+      applyPaging();
+    }
+
+    function filterBlogs(query) {
+      searchQuery = (query || '').toLowerCase().trim();
+      currentPage = 1;
+      applyPaging();
     }
 
     document.addEventListener('DOMContentLoaded', applyPaging);
@@ -1056,21 +1120,6 @@
     if (window.scrollY > 300) btn.classList.remove("hidden");
     else btn.classList.add("hidden");
   });
-
-  function filterCategory(category, btn) {
-    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-
-    activeCategory = category;
-    currentPage = 1;
-    applyPaging();
-  }
-
-  function filterBlogs(query) {
-    searchQuery = (query || '').toLowerCase().trim();
-    currentPage = 1;
-    applyPaging();
-  }
 
   async function loadComments() {
     const container = document.getElementById('comments-container');
@@ -1141,9 +1190,6 @@
       console.error(err);
     }
   }
-
-  // Footer Newsletter Subscription Handler
-  async 
 
   document.addEventListener('DOMContentLoaded', () => {
     if (window.lucide) lucide.createIcons();

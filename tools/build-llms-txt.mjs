@@ -93,6 +93,7 @@ const roots = WWW_PAGES.filter(([rel]) => existsSync(join(ROOT, rel))).map(([rel
 const today = new Date().toISOString().slice(0, 10);
 // Assign each article to exactly one topic group (priority order, no duplicates)
 const groups = [
+  ['Articles — Endpoint Engineering', []],
   ['Articles — Microsoft Intune, Autopatch & Autopilot', []],
   ['Articles — Microsoft Configuration Manager (SCCM)', []],
   ['Articles — Windows 365, Azure Virtual Desktop & VMware', []],
@@ -101,9 +102,11 @@ const groups = [
 for (const a of articles) {
   const u = a.url.toLowerCase();
   let gi = 0;
-  if (/sccm/.test(u)) gi = 1;
-  else if (/windows-365|avd|vmware/.test(u)) gi = 2;
-  else if (/powershell/.test(u)) gi = 3;
+  if (/endpoint-release-engineering-playbook/.test(u)) gi = 0;
+  else if (/sccm/.test(u)) gi = 2;
+  else if (/windows-365|avd|vmware/.test(u)) gi = 3;
+  else if (/powershell/.test(u)) gi = 4;
+  else gi = 1;
   groups[gi][1].push(a);
 }
 const byTopic = (list) => list.map((a) => `- [${a.title}](${a.url}): ${a.desc}`).join('\n');
@@ -134,17 +137,20 @@ ${roots.map((r) => `- [${r.title}](${r.url}): ${r.desc}`).join('\n')}
 ## Topic hubs (section sub-domains)
 ${sections.map((s) => `- [${s.title}](${s.url}): ${s.desc}`).join('\n')}
 
-## Articles — Microsoft Intune, Autopatch & Autopilot
+## Articles — Endpoint Engineering
 ${byTopic(groups[0][1])}
 
-## Articles — Microsoft Configuration Manager (SCCM)
+## Articles — Microsoft Intune, Autopatch & Autopilot
 ${byTopic(groups[1][1])}
 
-## Articles — Windows 365, Azure Virtual Desktop & VMware
+## Articles — Microsoft Configuration Manager (SCCM)
 ${byTopic(groups[2][1])}
 
-## Articles — PowerShell & Microsoft Graph Automation
+## Articles — Windows 365, Azure Virtual Desktop & VMware
 ${byTopic(groups[3][1])}
+
+## Articles — PowerShell & Microsoft Graph Automation
+${byTopic(groups[4][1])}
 
 ## Optional
 - [Full article index (single fetch)](${WWW}/llms-full.txt)

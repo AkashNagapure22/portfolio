@@ -15,6 +15,7 @@ const AUTHOR_IMG = `${WWW}/Main_page_data/akash_profile_1781110763642.avif`;
 const LOGO = `${WWW}/Main_page_data/Logo.gif`;
 
 const CATEGORY = [
+  [/endpoint-release-engineering-playbook/i, 'Endpoint Engineering'],
   [/sccm|mecm/i, 'Microsoft Configuration Manager (SCCM)'],
   [/windows-365/i, 'Windows 365'],
   [/avd-/i, 'Azure Virtual Desktop'],
@@ -24,6 +25,7 @@ const CATEGORY = [
 ];
 
 const KEYWORDS = {
+  'Endpoint Engineering': 'endpoint release engineering, deployment rings, change management, rollback planning, release gates, endpoint telemetry, Microsoft Intune, Configuration Manager',
   'Microsoft Intune': 'Microsoft Intune, Intune administration, endpoint management, Windows Autopilot, Win32 app packaging, compliance policies, deployment rings, MDM, MEM, Intune troubleshooting',
   'Windows 365': 'Windows 365, Cloud PC, Windows 365 Enterprise, provisioning policy, Cloud PC monitoring, Intune, endpoint management',
   'Microsoft Configuration Manager (SCCM)': 'SCCM, MECM, Microsoft Configuration Manager, content distribution, application model, hardware inventory, OSD, patch management, client health, Intune migration',

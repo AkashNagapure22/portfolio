@@ -3,12 +3,12 @@
 Living document — kept in sync with the shipped `<head>` of every page.
 Validate everything with `npm run seo:check`.
 
-## URL inventory (38 URLs × 11 hosts — `public/sitemap.xml`)
+## URL inventory (39 URLs × 11 hosts — `public/sitemap.xml`)
 
 | Host | Pages |
 |---|---|
 | `www.akashnagapure.in` | `/` (prioritised 0.9/weekly), `changelog.html`, `faq.html`, `privacy.html`, `terms.html` |
-| `blogs.akashnagapure.in` | hub root + 23 article pages (`/Blogs/*.html`, priority 0.8) |
+| `blogs.akashnagapure.in` | hub root + 24 article pages (`/Blogs/*.html`, priority 0.8) |
 | `reading`, `coins`, `homelab`, `resume`, `skills`, `courses`, `gaming`, `food`, `puzzle` (+ blogs hub) | 10 section roots via `middleware.js` subdomain rewrite |
 
 Excluded on purpose (noindex + robots Disallow + no canonical): `404.html`, `access-denied.html`, `maintenance.html`, `template/footer-template.html`, `template/3d-background-template.html` (the latter two are also the only copy of the templates now — the stale `public/Sub_Pages/footer-template.html` duplicate is gone).
@@ -24,8 +24,8 @@ Meta coverage: `tools/audit-seo-meta.mjs` (`npm run seo:meta`) checks title/desc
 | keywords | person + tech stack + long-tail + AI/chat queries | curated per page family; budget ≤ 20 phrases / ≤ 600 chars (enforced by `seo:meta`) |
 | author / robots | `Akash Nagapure` / `index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1` | all indexable pages |
 | canonical | absolute URL on its own host | matches sitemap `<loc>` exactly |
-| geo | `geo.region` `IN-MH`, `geo.placename` `Pune, Maharashtra, India`, `geo.position` `18.5204;73.8567`, `ICBM` `18.5204, 73.8567` | all 38 indexable pages, immediately after the canonical link |
-| OG + Twitter | `og:site_name`, `og:locale` (`en_IN`), `og:image:alt`, `article:*` on articles | `article:published_time`, `article:modified_time`, `article:section`, `article:author` on all 23 guides |
+| geo | `geo.region` `IN-MH`, `geo.placename` `Pune, Maharashtra, India`, `geo.position` `18.5204;73.8567`, `ICBM` `18.5204, 73.8567` | all 39 indexable pages, immediately after the canonical link |
+| OG + Twitter | `og:site_name`, `og:locale` (`en_IN`), `og:image:alt`, `article:*` on articles | `article:published_time`, `article:modified_time`, `article:section`, `article:author` on all 24 guides |
 | theme-color | `#020617` | homepage (PWA chrome) |
 
 ## Structured data inventory (`npm run seo:validate`)
@@ -34,8 +34,8 @@ Meta coverage: `tools/audit-seo-meta.mjs` (`npm run seo:meta`) checks title/desc
 |---|---|---|
 | `/` (index.html) | `@graph`: `WebSite` + `ProfilePage` + `Person` (with `knowsAbout[13]`, `sameAs`, `worksFor`, `email`) | url, name, publisher, mainEntity |
 | `faq.html` | `FAQPage` (9 questions) + `about[]` + `author` + `BreadcrumbList` | mainEntity × every question |
-| 23 articles (`/Blogs/*.html`) | `BlogPosting` (dates, image, keywords, section, wordCount, author, publisher+logo, `isPartOf` Blog) + `BreadcrumbList` | headline, description, author, datePublished, url |
-| 8 hub pages (`/Sub_Pages/*.html`) | `CollectionPage` (blog hub carries `hasPart` → `ItemList` of all 23 articles) + `BreadcrumbList` | url, name |
+| 24 articles (`/Blogs/*.html`) | `BlogPosting` (dates, image, keywords, section, wordCount, author, publisher+logo, `isPartOf` Blog) + `BreadcrumbList` | headline, description, author, datePublished, url |
+| 8 hub pages (`/Sub_Pages/*.html`) | `CollectionPage` (blog hub carries `hasPart` → `ItemList` of all 24 articles) + `BreadcrumbList` | url, name |
 | Skills / Resume | `ProfilePage` + `mainEntity: Person` + `BreadcrumbList` | mainEntity, name |
 | Generators | `tools/enrich-blog-schema.mjs`, `tools/enrich-hub-schema.mjs` (idempotent) | `npm run seo:blogs`, `npm run seo:hubs` |
 
@@ -45,7 +45,7 @@ Meta coverage: `tools/audit-seo-meta.mjs` (`npm run seo:meta`) checks title/desc
 
 **Secondary (per article section):** Intune compliance policies · deployment rings · Win32 app packaging · Autopilot troubleshooting · Autopatch & rebootless Hotpatching · SCCM content distribution · application model · hardware inventory · OSD engineering · patch management lifecycle · co-management migration guardrails · FSLogix profile containers · AVD host pool scaling · VMware DEM · Horizon instant clones · Microsoft Graph PowerShell automation · Intune reporting · remediation scripts · device inventory · zero-trust endpoint security.
 
-**Long-tail / question queries (FAQ + AEO targets):** "who is Akash Nagapure" · "Intune compliance policy architecture" · "Autopilot deployment errors fix" · "SCCM content distribution troubleshooting" · "Win32 app packaging Intune" · "Windows Autopatch rebootless Hotpatch guide" · "PowerShell Graph Intune reporting" · "FSLogix profile containers AVD" · "VMware Horizon instant clones best practices" · "Hexaware Intune fleet architect".
+**Long-tail / question queries (FAQ + AEO targets):** "who is Akash Nagapure" · "Intune compliance policy architecture" · "Autopilot deployment errors fix" · "SCCM content distribution troubleshooting" · "Win32 app packaging Intune" · "Windows Autopatch rebootless Hotpatch guide" · "PowerShell Graph Intune reporting" · "FSLogix profile containers AVD" · "VMware Horizon instant clones best practices" · "endpoint release engineering playbook" · "Hexaware Intune fleet architect".
 
 **AI / chat (answer-engine) targets:** AI search optimized technical guides · ChatGPT and Copilot Intune answers · AI-assisted endpoint management · ask AI about Intune and SCCM — the four phrases appended to the homepage `meta keywords` so chat/search answers surface the site.
 
@@ -57,7 +57,7 @@ Rules: keywords go in `meta keywords` + `article:` tags + JSON-LD `keywords`/`kn
 
 ## llms.txt (AI discovery file)
 
-`public/llms.txt` + `public/llms-full.txt` follow the [llms.txt](https://llmstxt.org) convention: author E-E-A-T block, core pages, all 10 topic hubs and all 23 articles grouped by family, plus crawling & citation policy. Generated by `tools/build-llms-txt.mjs` (`npm run llms`, `npm run llms:check`); always regenerated when a page is added/renamed.
+`public/llms.txt` + `public/llms-full.txt` follow the [llms.txt](https://llmstxt.org) convention: author E-E-A-T block, core pages, all 10 topic hubs and all 24 articles grouped by family, plus crawling & citation policy. Generated by `tools/build-llms-txt.mjs` (`npm run llms`, `npm run llms:check`); always regenerated when a page is added/renamed.
 
 ## Performance SEO (unchanged)
 

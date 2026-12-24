@@ -14,7 +14,7 @@ The portfolio presents a professional profile, enterprise endpoint engineering w
 - **Work Experience** – A detailed timeline across Medline Industries and Hexaware Technologies
 - **Projects** – Case studies on Windows Autopatch, ServiceNow integration, VMware Horizon, and more
 - **Hobbies** – Numismatics, gaming, reading, cooking, and homelab documentation
-- **Blogs** – In-depth technical guides on SCCM, Intune, PowerShell, Azure Virtual Desktop, and more
+- **Blogs** – 24 technical guides on SCCM, Intune, PowerShell, virtual desktops, and endpoint release engineering
 - **Contact** – A terminal-style interface that launches a pre-filled email
 
 ## Preview
@@ -82,7 +82,7 @@ npm run build
 │   ├── subscribe.js      # Newsletter sign-ups
 │   └── votes.js          # Article helpful/not-helpful vote stats
 ├── public/               # Static assets served directly
-│   ├── Blogs/            # Technical blog articles (23 articles + hub)
+│   ├── Blogs/            # Technical blog articles (24 articles + hub)
 │   ├── Sub_Pages/        # Hobby & project sub-pages (10 pages)
 │   ├── images/           # All images, icons, and illustrations
 │   ├── Main_page_data/   # Hero images, profile photo, logo, resume PDF

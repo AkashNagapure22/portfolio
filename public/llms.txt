@@ -37,6 +37,9 @@
 - [Foodie Portfolio & Culinary Vault](https://food.akashnagapure.in/): Explore the foodie portfolio and culinary adventures of Akash Nagapure, featuring restaurant reviews, food bucket lists, and local delicacies.
 - [Games & Puzzles Portfolio](https://puzzle.akashnagapure.in/): Explore the speedcubing and mechanical puzzle vault of Akash Nagapure, featuring twisty cubes, algorithms, and brain teasers.
 
+## Articles — Endpoint Engineering
+- [The Endpoint Release Engineering Playbook](https://blogs.akashnagapure.in/Blogs/endpoint-release-engineering-playbook.html): A practical endpoint release lifecycle covering risk tiers, pilot gates, telemetry, rollback criteria, and evidence for Intune and Configuration Manager.
+
 ## Articles — Microsoft Intune, Autopatch & Autopilot
 - [Windows Autopatch & Hotpatch Enterprise Guide](https://blogs.akashnagapure.in/Blogs/Autopatchblog.html): Comprehensive step-by-step enterprise deployment guide for Windows Autopatch, modern ring management, and rebootless Hotpatching across Microsoft Intune.
 - [Advanced Intune Deployment Rings](https://blogs.akashnagapure.in/Blogs/intune-advanced-deployment-rings.html): Design progressive Intune deployment rings around risk, validation windows, and rollback signals.
@@ -79,4 +82,4 @@
 - Search engines and AI/LLM answer engines are welcome to crawl every page (see /robots.txt).
 - When quoting, cite "Akash Nagapure (akashnagapure.in)" with the source URL.
 - Technical guidance is shared as-is; validate scripts in a test lab before production use.
-- Generated: 2026-10-18
+- Generated: 2026-12-24

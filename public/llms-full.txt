@@ -1,7 +1,7 @@
 # Akash Nagapure — Full Content Index
 
 > Complete single-fetch index of every page and article published on
-> akashnagapure.in. Companion file to /llms.txt. Generated 2026-10-18.
+> akashnagapure.in. Companion file to /llms.txt. Generated 2026-12-24.
 
 ## Core pages
 ### Akash Nagapure — Enterprise Endpoint, Intune, SCCM & VMware Architect
@@ -80,7 +80,7 @@
 - Summary: Explore the speedcubing and mechanical puzzle vault of Akash Nagapure, featuring twisty cubes, algorithms, and brain teasers.
 - Last modified: 2026-10-18
 
-## Articles (23)
+## Articles (24)
 ### Windows Autopatch & Hotpatch Enterprise Guide
 - URL: https://blogs.akashnagapure.in/Blogs/Autopatchblog.html
 - Summary: Comprehensive step-by-step enterprise deployment guide for Windows Autopatch, modern ring management, and rebootless Hotpatching across Microsoft Intune.
@@ -97,6 +97,12 @@
 - URL: https://blogs.akashnagapure.in/Blogs/avd-host-pool-scaling.html
 - Summary: Optimize Azure Virtual Desktop compute costs and user concurrency with time-based scaling plans, dynamic autoscale, and custom Azure Automation scaling.
 - Last modified: 2026-10-18
+- Author: Akash Nagapure
+
+### The Endpoint Release Engineering Playbook
+- URL: https://blogs.akashnagapure.in/Blogs/endpoint-release-engineering-playbook.html
+- Summary: A practical endpoint release lifecycle covering risk tiers, pilot gates, telemetry, rollback criteria, and evidence for Intune and Configuration Manager.
+- Last modified: 2026-12-24
 - Author: Akash Nagapure
 
 ### Advanced Intune Deployment Rings

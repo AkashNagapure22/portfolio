@@ -103,10 +103,12 @@ The production palette pairs near-black graphite with warm off-white text, restr
 
 ### Typography
 
-- **Headlines:** **Manrope** — sturdy, geometric, tightly tracked.
+- **Headlines:** **Manrope** for section and interface headings; **Instrument Serif**
+  for the landing-page name to add editorial contrast.
 - **Body:** **DM Sans** — readable at long-form and interface sizes.
 - **Data/technical:** **IBM Plex Mono** — metadata, technical labels, and micro-copy.
-- **Visual treatment:** crisp text without glow or glitch effects.
+- **Visual treatment:** crisp text without glow or glitch effects; a brief
+  reduced-motion-aware entrance reveal anchors the landing hero.
 
 ### Layout & Spacing (spec)
 
