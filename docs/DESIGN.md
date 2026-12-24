@@ -130,8 +130,10 @@ Cards use a consistent 18px radius; buttons and status pills use rounded geometr
 - **Inputs:** recessed dark surfaces with a clear focus border and visible
   keyboard focus.
 - **Status labels:** compact IBM Plex Mono text with a steady, non-pulsing marker.
-- **Motion:** brief hover transitions; decorative motion respects reduced-motion
-  preferences.
+- **Motion:** brief hover transitions; the desktop hero portrait responds to
+  pointer position and returns to rest on exit. Portrait tilt is disabled for
+  touch and reduced-motion preferences. Secondary navigation is grouped in a
+  keyboard-native Explore menu, and the field-notes strip stays static.
 
 ## Reference
 

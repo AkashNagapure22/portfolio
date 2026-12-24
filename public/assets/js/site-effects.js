@@ -25,6 +25,39 @@
 
   ready(function () {
     var main = document.querySelector('main') || document.body;
+    var exploreMenu = document.querySelector('header#main-header .nav-explore');
+    if (exploreMenu) {
+      exploreMenu.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape' || !exploreMenu.open) return;
+        exploreMenu.open = false;
+        exploreMenu.querySelector('summary').focus();
+      });
+    }
+
+    var portraitStage = document.querySelector('#home .hero-portrait-stage');
+    var canTilt = false;
+    try {
+      canTilt = !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    } catch (e) {}
+
+    if (portraitStage && canTilt) {
+      var portraitSurface = portraitStage.querySelector(':scope > div:last-child');
+      if (portraitSurface) {
+        portraitStage.addEventListener('pointermove', function (event) {
+          if (event.pointerType === 'touch') return;
+          var bounds = portraitStage.getBoundingClientRect();
+          if (!bounds.width || !bounds.height) return;
+          var x = (event.clientX - bounds.left) / bounds.width;
+          var y = (event.clientY - bounds.top) / bounds.height;
+          portraitSurface.style.setProperty('--portrait-tilt-x', ((0.5 - y) * 5).toFixed(2) + 'deg');
+          portraitSurface.style.setProperty('--portrait-tilt-y', ((x - 0.5) * 5).toFixed(2) + 'deg');
+        });
+        portraitStage.addEventListener('pointerleave', function () {
+          portraitSurface.style.removeProperty('--portrait-tilt-x');
+          portraitSurface.style.removeProperty('--portrait-tilt-y');
+        });
+      }
+    }
 
     /* ---------- one-time scroll reveals ---------- */
     var revealSel = [

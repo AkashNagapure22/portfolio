@@ -613,17 +613,25 @@
       </div>
     </a>
 
-    <div class="hidden lg:flex items-center gap-6">
+    <div class="hidden lg:flex items-center gap-4 xl:gap-5">
       <a href="#home" class="nav-item-link font-sans text-xs font-semibold text-sky-400 tracking-wide hover:text-sky-300 transition-colors" onclick="smoothNav(event, 'home')">Home</a>
       <a href="#about" class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide hover:text-indigo-400 transition-colors" onclick="smoothNav(event, 'about')">About me</a>
-      <a href="#certifications" class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide hover:text-emerald-400 transition-colors" onclick="smoothNav(event, 'certifications')">Certifications</a>
-      <a href="#experience" class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide hover:text-purple-400 transition-colors" onclick="smoothNav(event, 'experience')">Work experience</a>
-      <a href="#education" class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide hover:text-amber-400 transition-colors" onclick="smoothNav(event, 'education')">Education & Core Values</a>
+      <a href="#experience" class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide hover:text-purple-400 transition-colors" onclick="smoothNav(event, 'experience')">Experience</a>
       <a href="#projects" class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide hover:text-teal-400 transition-colors" onclick="smoothNav(event, 'projects')">Projects</a>
-      <a href="#field-notes" class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide hover:text-teal-400 transition-colors" onclick="smoothNav(event, 'field-notes')">Field notes</a>
-      <a href="#hobbies" class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide hover:text-pink-400 transition-colors" onclick="smoothNav(event, 'hobbies')">Hobby</a>
-      <a href="#contact" class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide hover:text-sky-300 transition-colors" onclick="smoothNav(event, 'contact')">Contact me</a>
-      <a href="/changelog.html" class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide hover:text-sky-400 transition-colors flex items-center gap-1"><i data-lucide="history" class="w-3.5 h-3.5"></i>Changelog</a>
+      <a href="#contact" class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide hover:text-sky-300 transition-colors" onclick="smoothNav(event, 'contact')">Contact</a>
+      <details class="nav-explore">
+        <summary class="nav-item-link font-sans text-xs font-medium text-slate-300 tracking-wide">
+          Explore
+          <i data-lucide="chevron-down" aria-hidden="true"></i>
+        </summary>
+        <div class="nav-explore-menu">
+          <a href="#certifications" onclick="smoothNav(event, 'certifications')">Certifications</a>
+          <a href="#education" onclick="smoothNav(event, 'education')">Education & Core Values</a>
+          <a href="#field-notes" onclick="smoothNav(event, 'field-notes')">Field notes</a>
+          <a href="#hobbies" onclick="smoothNav(event, 'hobbies')">Hobby</a>
+          <a href="/changelog.html"><i data-lucide="history" aria-hidden="true"></i>Changelog</a>
+        </div>
+      </details>
     </div>
 
     <div class="flex items-center gap-3 lg:hidden">
@@ -686,7 +694,7 @@
         </div>
       </div>
 
-      <div class="lg:col-span-5 flex justify-center relative w-full max-w-sm sm:max-w-md mx-auto">
+      <div class="hero-portrait-stage lg:col-span-5 flex justify-center relative w-full max-w-sm sm:max-w-md mx-auto">
         <div class="relative w-full aspect-square group">
           <div class="absolute -inset-4 rounded-full bg-gradient-to-r from-sky-500/10 via-indigo-500/10 to-purple-500/10 blur-2xl group-hover:opacity-100 transition-opacity"></div>
           
@@ -1908,6 +1916,8 @@
   let currentPhraseIndex = 0;
   let charIndex = 0;
   let isDeleting = false;
+  let typeWriterTimer;
+  const typewriterMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const typingSpeed = 60;
   const deletingSpeed = 35;
   const pauseTime = 2200;
@@ -1915,6 +1925,10 @@
   function typeWriterEffect() {
     const targetElement = document.getElementById("typewriter-text");
     if (!targetElement) return;
+    if (typewriterMotion.matches) {
+      targetElement.textContent = phrases[0];
+      return;
+    }
 
     const currentPhrase = phrases[currentPhraseIndex];
 
@@ -1937,8 +1951,19 @@
       speed = 400;
     }
 
-    setTimeout(typeWriterEffect, speed);
+    typeWriterTimer = setTimeout(typeWriterEffect, speed);
   }
+
+  typewriterMotion.addEventListener("change", (event) => {
+    const targetElement = document.getElementById("typewriter-text");
+    if (!targetElement) return;
+    clearTimeout(typeWriterTimer);
+    if (event.matches) {
+      targetElement.textContent = phrases[0];
+      return;
+    }
+    typeWriterEffect();
+  });
 
   const chatMessages = [
     "Hi there! 👋 I'm Jarvis, Akash's AI Assistant.",
@@ -1998,6 +2023,8 @@
     if (targetElement) {
       targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    const exploreMenu = event && event.currentTarget && event.currentTarget.closest("details");
+    if (exploreMenu) exploreMenu.open = false;
     const drawer = document.getElementById("mobile-drawer");
     if (drawer && !drawer.classList.contains("hidden")) {
       drawer.classList.add("hidden");
