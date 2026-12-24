@@ -13,13 +13,13 @@ jobs:
     steps:
     # 1. Check out your repository code so the runner can access it
     - name: Checkout Repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     # 2. Set up Node.js
     - name: Set up Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
-        node-version: '20'
+        node-version: '24'
 
     # 2b. Guard: fail the deploy if any page contains mojibake
     - name: Check HTML Encoding
