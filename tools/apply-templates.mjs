@@ -3,11 +3,17 @@
 // Run:  node tools/apply-templates.mjs
 // It also fixes the stray "async" SyntaxError line that was killing page scripts.
 import { readFileSync, writeFileSync, copyFileSync, mkdirSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, relative } from 'node:path';
 
 const ROOT = process.cwd();
 const TPL_DIR = join(ROOT, 'template');
 const PUB_TPL_DIR = join(ROOT, 'public', 'template');
+const ASSET_VERSION = createHash('sha256')
+  .update(readFileSync(join(ROOT, 'public', 'assets', 'css', 'ai-portfolio.css')))
+  .update(readFileSync(join(ROOT, 'public', 'assets', 'js', 'site-effects.js')))
+  .digest('hex')
+  .slice(0, 12);
 
 const footerSrc = readFileSync(join(TPL_DIR, 'footer-template.html'), 'utf8');
 const bgSrc = readFileSync(join(TPL_DIR, '3d-background-template.html'), 'utf8').trim();
@@ -17,8 +23,8 @@ const BG_JS_TAG = '<script src="/assets/js/3d-background.js" defer></script>';
 const COMMON_JS_TAG = '<script src="/assets/js/footer-common.js" defer></script>';
 const LOADER_TAG = '<script src="/assets/js/template-loader.js" defer></script>';
 const FX_CSS_TAG = '<link rel="stylesheet" href="/assets/css/site-effects.css">';
-const PORTFOLIO_CSS_TAG = '<link rel="stylesheet" href="/assets/css/ai-portfolio.css">';
-const FX_JS_TAG = '<script src="/assets/js/site-effects.js" defer></script>';
+const PORTFOLIO_CSS_TAG = `<link rel="stylesheet" href="/assets/css/ai-portfolio.css?v=${ASSET_VERSION}">`;
+const FX_JS_TAG = `<script src="/assets/js/site-effects.js?v=${ASSET_VERSION}" defer></script>`;
 
 /* Find a block <tag ...>...</tag>, optionally requiring id="...". Returns {start,end} or null. */
 function findBlock(html, tag, id) {
@@ -226,6 +232,8 @@ function patchTwo(file) {
   html = html.replace(/<script\s+src=["']\/assets\/js\/footer-common\.js["'][^>]*>\s*<\/script\s*>/gi, COMMON_JS_TAG);
   html = html.replace(/<script\s+src=["']\/assets\/js\/3d-background\.js["'][^>]*>\s*<\/script\s*>/gi, BG_JS_TAG);
   html = html.replace(/<script\s+src=["']\/assets\/js\/template-loader\.js["'][^>]*>\s*<\/script\s*>/gi, LOADER_TAG);
+  html = html.replace(/<script\s+src=["']\/assets\/js\/site-effects\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script\s*>/gi, FX_JS_TAG);
+  html = html.replace(/<link\b(?=[^>]*\bhref=["']\/assets\/css\/ai-portfolio\.css(?:\?[^"']*)?["'])[^>]*>/gi, PORTFOLIO_CSS_TAG);
   function ensureOnce(tag) {
     const esc = tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const count = (html.match(new RegExp(esc, 'g')) || []).length;
