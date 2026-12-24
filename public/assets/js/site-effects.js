@@ -24,40 +24,107 @@
   ready(function () {
     var experienceTimeline = document.querySelector('#experience .space-y-16.relative');
     if (experienceTimeline) {
-      Array.prototype.forEach.call(experienceTimeline.children, function (entry, index) {
-        if (!entry.classList.contains('group')) return;
+      var experienceEntries = Array.prototype.slice.call(experienceTimeline.children).filter(function (entry) {
+        return entry.classList.contains('group');
+      });
+      var experiencePanel = document.createElement('section');
+      experiencePanel.className = 'experience-detail-panel';
+      experiencePanel.id = 'experience-detail-panel';
+      experiencePanel.hidden = true;
+
+      var panelHeading = document.createElement('div');
+      panelHeading.className = 'experience-panel-heading';
+      var panelTitle = document.createElement('h3');
+      panelTitle.className = 'experience-panel-title';
+      var closePanel = document.createElement('button');
+      closePanel.className = 'experience-panel-close';
+      closePanel.type = 'button';
+      closePanel.setAttribute('aria-label', 'Close work experience details');
+      panelHeading.appendChild(panelTitle);
+      panelHeading.appendChild(closePanel);
+
+      var panelBody = document.createElement('div');
+      panelBody.className = 'experience-panel-body';
+      experiencePanel.appendChild(panelHeading);
+      experiencePanel.appendChild(panelBody);
+
+      var activeEntry = null;
+      var activeToggle = null;
+      var activeDetails = null;
+      function closeExperiencePanel() {
+        if (!activeEntry || !activeToggle || !activeDetails) return;
+        activeToggle.setAttribute('aria-expanded', 'false');
+        activeDetails.hidden = true;
+        activeEntry.appendChild(activeDetails);
+        panelBody.replaceChildren();
+        experiencePanel.hidden = true;
+        activeEntry = null;
+        activeToggle = null;
+        activeDetails = null;
+      }
+
+      closePanel.addEventListener('click', function () {
+        var toggleToFocus = activeToggle;
+        closeExperiencePanel();
+        if (toggleToFocus) toggleToFocus.focus();
+      });
+
+      experienceTimeline.className = 'experience-list';
+      experienceTimeline.setAttribute('aria-label', 'Work experience roles');
+      experienceEntries.forEach(function (entry) {
         var content = entry.querySelector(':scope > div:last-child');
         var heading = content && content.querySelector(':scope > div:first-child h3');
         if (!content || !heading) return;
 
         var details = document.createElement('div');
         details.className = 'experience-details';
-        details.id = 'experience-details-' + (index + 1);
         details.hidden = true;
 
         var toggle = document.createElement('button');
         toggle.className = 'experience-toggle';
         toggle.type = 'button';
         toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-controls', details.id);
+        toggle.setAttribute('aria-controls', experiencePanel.id);
+        var titleText = heading.textContent.trim();
         var title = document.createElement('span');
-        title.textContent = heading.textContent.trim();
+        title.className = 'experience-option-title';
+        title.textContent = titleText;
+        var company = heading.parentElement.querySelector('p');
+        var employer = document.createElement('span');
+        employer.className = 'experience-option-employer';
+        employer.textContent = company ? company.textContent.trim() : '';
+        var date = heading.parentElement.parentElement.querySelector('span.work-date, span.font-mono');
+        var period = document.createElement('span');
+        period.className = 'experience-option-period';
+        period.textContent = date ? date.textContent.trim() : '';
         toggle.appendChild(title);
+        if (employer.textContent) toggle.appendChild(employer);
+        if (period.textContent) toggle.appendChild(period);
 
-        heading.className = 'experience-heading';
-        heading.replaceChildren(toggle);
-        content.insertBefore(heading, content.firstElementChild);
-        while (content.children.length > 1) {
-          details.appendChild(content.children[1]);
+        heading.remove();
+        while (content.firstElementChild) {
+          details.appendChild(content.firstElementChild);
         }
-        content.appendChild(details);
+        entry.className = 'experience-entry';
+        entry.replaceChildren(toggle, details);
 
         toggle.addEventListener('click', function () {
-          var expanded = toggle.getAttribute('aria-expanded') === 'true';
-          toggle.setAttribute('aria-expanded', String(!expanded));
-          details.hidden = expanded;
+          if (activeToggle === toggle) {
+            closeExperiencePanel();
+            return;
+          }
+          closeExperiencePanel();
+          details.hidden = false;
+          panelTitle.textContent = titleText;
+          panelBody.appendChild(details);
+          experiencePanel.hidden = false;
+          toggle.setAttribute('aria-expanded', 'true');
+          activeEntry = entry;
+          activeToggle = toggle;
+          activeDetails = details;
         });
       });
+      experienceTimeline.parentNode.insertBefore(experiencePanel, experienceTimeline.nextSibling);
     }
 
     if (reduce) return;
@@ -97,25 +164,18 @@
       }
     }
 
-    var projectCards = document.querySelectorAll('#projects .flip-card-container');
-    if ('IntersectionObserver' in window && projectCards.length) {
+    var projectStrip = document.querySelector('#projects > .max-w-7xl > .grid');
+    if ('IntersectionObserver' in window && projectStrip) {
       var projectObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add('project-card-arrive');
-          projectObserver.unobserve(entry.target);
+          projectStrip.classList.add('projects-track-arrive');
+          projectObserver.unobserve(projectStrip);
         });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-
-      var columns = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
-      Array.prototype.forEach.call(projectCards, function (card, index) {
-        card.style.setProperty('--project-stagger', (index % columns) * 520 + 'ms');
-        projectObserver.observe(card);
-      });
+      projectObserver.observe(projectStrip);
     } else {
-      Array.prototype.forEach.call(projectCards, function (card) {
-        card.classList.add('project-card-arrive');
-      });
+      if (projectStrip) projectStrip.classList.add('projects-track-arrive');
     }
 
     /* ---------- one-time scroll reveals ---------- */
